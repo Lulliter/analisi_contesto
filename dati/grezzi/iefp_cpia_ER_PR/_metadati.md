@@ -18,6 +18,9 @@
 - `CPIA_PR/tabellacorsiFAMI22-25.xlsx-Foglio1(1).pdf` — corsi di italiano su fondi FAMI 2022-25: 44 corsi, 744 iscritti, 463 frequentanti, 271 certificazioni, per livello e sede (parte dell'offerta, non il totale)
 - `IeFP_Regione/*.pdf` — delibere, nota congiunta Regione-USR e allegati 1-5 per l'a.s. 2026/27: offerta (istituti professionali e enti accreditati per provincia, hub propedeutici, qualifiche). A Parma: 2 istituti professionali con IeFP, 7 enti accreditati, 1 hub. NIENTE iscritti
 - `IeFP_Regione/MIM_factsheet_IeFP_2023_24.pdf` — fact sheet dell'Ufficio scolastico regionale sull'IeFP negli istituti professionali, per provincia (a.s. 2023/24: classi e iscritti per anno di corso; qualificati 2022/23). Solo istituti professionali, niente enti di formazione
+- `IeFP_Regione/MIM_factsheet_IeFP_2024_25.pdf` — stesso fact sheet USR, a.s. 2024/25 (rev. 10/04/2025): Parma 4 istituti accreditati, 27 alunni in 1 classe terza IeFP, nessun 4° anno; qualificati 2023/24 = 293; diplomati di 4° anno solo a Modena e Rimini. Scaricato da https://www.istruzioneer.gov.it/dati/fact-sheet/
+- `IeFP_Regione_Ballabeni/dati_X_Cariparma - def.xlsx` — DATI SU RICHIESTA (email di Silvia Ballabeni, RER, 23/11/2026; richiesta n. 2): iscritti, di cui stranieri, qualificati IeFP in provincia di Parma per percorso (qualifica/diploma); foglio "enti" (corsi, 2022/23-2026/27), foglio "scuole" (istituti professionali in sussidiarietà, 2022/23-2025/26), foglio "meta" (fonte). Elaborato da `moduli/formaz_e_rientro/00_prep_iefp_regione.R`
+- `IeFP_Regione_Ballabeni/Per Sito Parma.docx` — testo descrittivo sulla IeFP in Emilia-Romagna, inviato dalla Regione insieme ai dati; nessun numero per Parma
 - `IeFP_Regione/Bevilacqua_slide_Sist_IeFP_RER_ott2026.pdf` — slide sul sistema IeFP regionale presentate a Parma (Ufficio scolastico di Parma, 2026): offerta 2025/26 e 7 enti accreditati, nessun numero di allievi
 - `Inapp_Rapporto_IeFP/*.pdf` — rapporto completo e schede di sintesi: allievi, qualificati, diplomati per REGIONE (ER 2023/24: 15.817 allievi, metà enti di formazione e metà istituti professionali)
 
@@ -27,3 +30,4 @@
 
 - 2026-09-23 prima acquisizione (Luisa: documenti; Claude: csv e metadati)
 - 2026-10-15 aggiunti fact sheet USR IeFP 2023/24 e slide sul sistema IeFP a Parma (in attesa degli iscritti per provincia dalla Regione, richiesta n. 2)
+- 2026-11-26 arrivati i dati della Regione (`IeFP_Regione_Ballabeni/`); aggiunto fact sheet USR 2024/25 (Claude)
