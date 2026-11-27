@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -51,14 +54,15 @@ div.csl-indent {
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f9f57a1b1cadbb07669c83f3c2996967.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1a67abca95298fad70a5b0180d860b19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
@@ -91,18 +95,18 @@ div.csl-indent {
 <link rel="stylesheet" href="../../assets/styles/custom.css">
 </head>
 
-<body class="floating nav-fixed quarto-light">
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Parma analisi di contesto</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -209,8 +213,8 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">In questa pagina</h2>
    
   <ul class="collapse">
@@ -221,6 +225,7 @@ div.csl-indent {
   <li><a href="#indirizzi-tecnici-professionali-e-iefp-in-provincia" id="toc-indirizzi-tecnici-professionali-e-iefp-in-provincia" class="nav-link" data-scroll-target="#indirizzi-tecnici-professionali-e-iefp-in-provincia">Indirizzi Tecnici, Professionali e IeFP in Provincia </a></li>
   <li><a href="#gli-esiti-chi-arriva-al-titolo-e-sbocchi-seguenti" id="toc-gli-esiti-chi-arriva-al-titolo-e-sbocchi-seguenti" class="nav-link" data-scroll-target="#gli-esiti-chi-arriva-al-titolo-e-sbocchi-seguenti">Gli esiti: chi arriva al titolo e sbocchi seguenti </a></li>
   <li><a href="#possibili-approfondimenti" id="toc-possibili-approfondimenti" class="nav-link" data-scroll-target="#possibili-approfondimenti">Possibili approfondimenti</a></li>
+  <li><a href="#fonti-da-esplorare" id="toc-fonti-da-esplorare" class="nav-link" data-scroll-target="#fonti-da-esplorare">Fonti da esplorare</a></li>
   </ul>
 </nav>
 </nav>
@@ -229,7 +234,7 @@ div.csl-indent {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -338,7 +343,7 @@ div.csl-indent {
 <p>La tabella sotto inquadra la distribuzione generale degli iscritti alle superiori, ma <strong>i dati del MIM sottostimano la quota dei Professionali e IeFP</strong>. Infatti, il MIM registra <em>solo</em> gli iscritti IeFP presso gli Istituti Professionali statali. Non traccia gli iscritti presso gli Enti di Formazione Accreditati dalla Regione (pari a circa 16.000 allievi totali in Emilia-Romagna, censiti solo dal sistema regionale SIFER).</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-874eb2c2{table-layout:auto;}.cl-874b7a4e{font-family:'Roboto Condensed';font-size:13pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(51, 51, 51, 1.00);background-color:transparent;}.cl-874b7a58{font-family:'Roboto Condensed';font-size:12pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-874b7a59{font-family:'Roboto Condensed';font-size:12pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-874b7a5a{font-family:'Roboto Condensed';font-size:10pt;font-weight:normal;font-style:italic;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-874cd24a{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-874cd254{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-874cd25e{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-874cdf60{background-color:rgba(255, 255, 255, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(166, 166, 166, 1.00);border-left: 0 solid rgba(166, 166, 166, 1.00);border-right: 0 solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf61{background-color:rgba(229, 235, 238, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf6a{background-color:rgba(229, 235, 238, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf6b{background-color:rgba(248, 248, 248, 1.00);vertical-align: top;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf6c{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf6d{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf74{background-color:rgba(248, 248, 248, 1.00);vertical-align: top;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf75{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf76{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf77{background-color:rgba(254, 230, 206, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-874cdf78{background-color:rgba(254, 230, 206, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-874eb2c2"><thead><tr style="overflow-wrap:break-word;"><th colspan="8" class="cl-874cdf60"><p class="cl-874cd24a"><span class="cl-874b7a4e">Iscritti alle scuole superiori per tipo di scuola: Emilia-Romagna e provincia di Parma (2016/17-2024/25)</span></p></th></tr><tr style="overflow-wrap:break-word;"><th class="cl-874cdf61"><p class="cl-874cd24a"><span class="cl-874b7a58">Territorio</span></p></th><th class="cl-874cdf61"><p class="cl-874cd24a"><span class="cl-874b7a58">Tipo di scuola</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">2016/17</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">2018/19</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">2020/21</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">2022/23</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">2024/25</span></p></th><th class="cl-874cdf6a"><p class="cl-874cd254"><span class="cl-874b7a58">% sul totale 2024/25</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td rowspan="4" class="cl-874cdf6b"><p class="cl-874cd25e"><span class="cl-874b7a59">Emilia-Romagna</span></p></td><td class="cl-874cdf6c"><p class="cl-874cd24a"><span class="cl-874b7a59">Licei</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">80.262</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">84.103</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">87.645</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">89.833</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">90.381</span></p></td><td class="cl-874cdf6d"><p class="cl-874cd254"><span class="cl-874b7a59">45,4%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf75"><p class="cl-874cd24a"><span class="cl-874b7a59">Tecnici</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">61.156</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">63.295</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">67.580</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">68.084</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">68.660</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">34,5%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf77"><p class="cl-874cd24a"><span class="cl-874b7a59">Professionali e IeFP **</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">38.959</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">37.989</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">37.580</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">38.155</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">40.220</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">20,2%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf75"><p class="cl-874cd24a"><span class="cl-874b7a58">Totale</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">180.377</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">185.387</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">192.805</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">196.072</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">199.261</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">100,0%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td rowspan="4" class="cl-874cdf74"><p class="cl-874cd25e"><span class="cl-874b7a59">Provincia di Parma</span></p></td><td class="cl-874cdf75"><p class="cl-874cd24a"><span class="cl-874b7a59">Licei</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">8.355</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">8.738</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">9.219</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">9.804</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">9.982</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">48,4%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf75"><p class="cl-874cd24a"><span class="cl-874b7a59">Tecnici</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">6.622</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">6.872</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">7.220</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">7.295</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">7.601</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a59">36,9%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf77"><p class="cl-874cd24a"><span class="cl-874b7a59">Professionali e IeFP **</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">3.183</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">3.130</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">2.950</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">2.879</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">3.035</span></p></td><td class="cl-874cdf78"><p class="cl-874cd254"><span class="cl-874b7a59">14,7%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-874cdf75"><p class="cl-874cd24a"><span class="cl-874b7a58">Totale</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">18.160</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">18.740</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">19.389</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">19.978</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">20.618</span></p></td><td class="cl-874cdf76"><p class="cl-874cd254"><span class="cl-874b7a58">100,0%</span></p></td></tr></tbody><tfoot><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-874cdf60"><p class="cl-874cd24a"><span class="cl-874b7a5a">Fonte: MIM, Portale unico dei dati della scuola (scuole statali e paritarie)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-874cdf60"><p class="cl-874cd24a"><span class="cl-874b7a5a">Rielaborazione: Fondazione Cariparma - Osservatorio dei Dati Sociali</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-874cdf60"><p class="cl-874cd24a"><span class="cl-874b7a5a">Gli alunni sono contati nella provincia della scuola; esclusi i corsi serali e le sezioni in carcere (adulti)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-874cdf60"><p class="cl-874cd24a"><span class="cl-874b7a5a">* Per la IeFP solo chi la frequenta negli istituti professionali (in sussidiarietà): il MIM non registra gli iscritti agli enti di formazione accreditati dalla Regione</span></p></td></tr></tfoot></table></div>
+<div class="tabwid"><style>.cl-340dd1e2{table-layout:auto;}.cl-340a341a{font-family:'Roboto Condensed';font-size:13pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(51, 51, 51, 1.00);background-color:transparent;}.cl-340a3424{font-family:'Roboto Condensed';font-size:12pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-340a3425{font-family:'Roboto Condensed';font-size:12pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-340a3426{font-family:'Roboto Condensed';font-size:10pt;font-weight:normal;font-style:italic;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-340bd932{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-340bd93c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-340bd93d{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:4pt;padding-right:4pt;line-height: 1;background-color:transparent;}.cl-340be60c{background-color:rgba(255, 255, 255, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(166, 166, 166, 1.00);border-left: 0 solid rgba(166, 166, 166, 1.00);border-right: 0 solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be60d{background-color:rgba(229, 235, 238, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be616{background-color:rgba(229, 235, 238, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be617{background-color:rgba(248, 248, 248, 1.00);vertical-align: top;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be618{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be619{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be61a{background-color:rgba(248, 248, 248, 1.00);vertical-align: top;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be620{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be621{background-color:rgba(248, 248, 248, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be622{background-color:rgba(254, 230, 206, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-340be623{background-color:rgba(254, 230, 206, 1.00);vertical-align: middle;border-bottom: 0.5pt solid rgba(166, 166, 166, 1.00);border-top: 0.5pt solid rgba(166, 166, 166, 1.00);border-left: 0.5pt solid rgba(166, 166, 166, 1.00);border-right: 0.5pt solid rgba(166, 166, 166, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-340dd1e2"><thead><tr style="overflow-wrap:break-word;"><th colspan="8" class="cl-340be60c"><p class="cl-340bd932"><span class="cl-340a341a">Iscritti alle scuole superiori per tipo di scuola: Emilia-Romagna e provincia di Parma (2016/17-2024/25)</span></p></th></tr><tr style="overflow-wrap:break-word;"><th class="cl-340be60d"><p class="cl-340bd932"><span class="cl-340a3424">Territorio</span></p></th><th class="cl-340be60d"><p class="cl-340bd932"><span class="cl-340a3424">Tipo di scuola</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">2016/17</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">2018/19</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">2020/21</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">2022/23</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">2024/25</span></p></th><th class="cl-340be616"><p class="cl-340bd93c"><span class="cl-340a3424">% sul totale 2024/25</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td rowspan="4" class="cl-340be617"><p class="cl-340bd93d"><span class="cl-340a3425">Emilia-Romagna</span></p></td><td class="cl-340be618"><p class="cl-340bd932"><span class="cl-340a3425">Licei</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">80.262</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">84.103</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">87.645</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">89.833</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">90.381</span></p></td><td class="cl-340be619"><p class="cl-340bd93c"><span class="cl-340a3425">45,4%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be620"><p class="cl-340bd932"><span class="cl-340a3425">Tecnici</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">61.156</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">63.295</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">67.580</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">68.084</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">68.660</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">34,5%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be622"><p class="cl-340bd932"><span class="cl-340a3425">Professionali e IeFP **</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">38.959</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">37.989</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">37.580</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">38.155</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">40.220</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">20,2%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be620"><p class="cl-340bd932"><span class="cl-340a3424">Totale</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">180.377</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">185.387</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">192.805</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">196.072</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">199.261</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">100,0%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td rowspan="4" class="cl-340be61a"><p class="cl-340bd93d"><span class="cl-340a3425">Provincia di Parma</span></p></td><td class="cl-340be620"><p class="cl-340bd932"><span class="cl-340a3425">Licei</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">8.355</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">8.738</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">9.219</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">9.804</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">9.982</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">48,4%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be620"><p class="cl-340bd932"><span class="cl-340a3425">Tecnici</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">6.622</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">6.872</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">7.220</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">7.295</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">7.601</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3425">36,9%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be622"><p class="cl-340bd932"><span class="cl-340a3425">Professionali e IeFP **</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">3.183</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">3.130</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">2.950</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">2.879</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">3.035</span></p></td><td class="cl-340be623"><p class="cl-340bd93c"><span class="cl-340a3425">14,7%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-340be620"><p class="cl-340bd932"><span class="cl-340a3424">Totale</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">18.160</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">18.740</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">19.389</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">19.978</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">20.618</span></p></td><td class="cl-340be621"><p class="cl-340bd93c"><span class="cl-340a3424">100,0%</span></p></td></tr></tbody><tfoot><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-340be60c"><p class="cl-340bd932"><span class="cl-340a3426">Fonte: MIM, Portale unico dei dati della scuola (scuole statali e paritarie)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-340be60c"><p class="cl-340bd932"><span class="cl-340a3426">Rielaborazione: Fondazione Cariparma - Osservatorio dei Dati Sociali</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-340be60c"><p class="cl-340bd932"><span class="cl-340a3426">Gli alunni sono contati nella provincia della scuola; esclusi i corsi serali e le sezioni in carcere (adulti)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="8" class="cl-340be60c"><p class="cl-340bd932"><span class="cl-340a3426">* Per la IeFP solo chi la frequenta negli istituti professionali (in sussidiarietà): il MIM non registra gli iscritti agli enti di formazione accreditati dalla Regione</span></p></td></tr></tfoot></table></div>
 </div>
 </div>
 <div class="text-end">
@@ -374,7 +379,7 @@ div.csl-indent {
     async function downloadFile(event) {
       event.preventDefault();
       try {
-        const response = await fetch('data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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');
+        const response = await fetch('data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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');
         if (!response.ok) throw new Error('Network response failed');
         const blob = await response.blob();
         const blobUrl = window.URL.createObjectURL(blob);
@@ -449,6 +454,15 @@ div.csl-indent {
 <h2 class="anchored" data-anchor-id="possibili-approfondimenti">Possibili approfondimenti</h2>
 <ul>
 <li>Verificare se c’è maggiore dispersione scolastica tra i frequentanti di Istituti Professionali e IeFP</li>
+</ul>
+</section>
+<section id="fonti-da-esplorare" class="level2 content-hidden">
+<h2 class="content-hidden anchored" data-anchor-id="fonti-da-esplorare">Fonti da esplorare</h2>
+<ul>
+<li>Regione ER (SIFER): iscritti IeFP per provincia → richiesta n.&nbsp;2 (Richieste uffici in <code>_TODO.qmd</code>)</li>
+<li>CPIA: iscritti per anno/percorso/età/cittadinanza → richiesta n.&nbsp;1; indicatore di inclusione degli adulti stranieri, da ricollocare quando nasce quel tema</li>
+<li>Esiti (diplomati dei serali, qualificati IeFP): “esiti scrutini/esami” per scuola nel catalogo MIM; INAPP; SIFER</li>
+<li>ISTAT censimento, formazione professionale 14+ (solo 2024, province): scaricata in <code>istat_cens_diplomi_profess</code>, non usata; <a href="https://esploradati.istat.it/RefMeta/template/GenericMetadataTemplate.html?nodeId=DW&amp;metadataSetId=MS_ISTAT_TOPMETA2&amp;reportId=DCSS_LCAS_FRISC_C3&amp;lang=it&amp;BaseUrlMDA=https://esploradati.istat.it/METADATA_API">scheda metadati ISTAT</a></li>
 </ul>
 
 
@@ -581,7 +595,8 @@ if (tendina && toc) {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -590,8 +605,69 @@ if (tendina && toc) {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -605,6 +681,7 @@ if (tendina && toc) {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -767,44 +844,54 @@ if (tendina && toc) {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -902,6 +989,9 @@ if (tendina && toc) {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

@@ -2,7 +2,8 @@
 title: "Giovani a rischio: dispersione scolastica e NEET"
 # categories: [P1 Disuguaglianze, LA3 Capitale umano]
 # subtitle: "Un affondo su chi rischia di lasciare la scuola o resta fuori da studio e lavoro: quanti sono, quali segnali li anticipano, dove sono"
-description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025) e MIM (a.s. 2015/16-2024/25), estratti a settembre 2026"
+# VECCHIO (sostituito 2026-11-27): description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025) e MIM (a.s. 2015/16-2024/25), estratti a settembre 2026"
+description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025), MIM (a.s. 2015/16-2024/25) e INVALSI (a.s. 2020/21-2024/25), estratti a novembre 2026"
 lang: it
 
 format:
@@ -28,13 +29,14 @@ link-citations: true
 #| label: anteprima
 #| eval: false
 # Anteprima: renderizza e apre nel browser (lancia a mano, ignorato nel render)
-pagina <- "scuola_dispersione"   # nome pagina, senza estensione
+pagina <- "scuola_dispersione" # nome pagina, senza estensione
 quarto::quarto_render(here::here("sito", "temi", paste0(pagina, ".qmd")))
 browseURL(here::here("docs", "sito", "temi", paste0(pagina, ".html")))
 ```
 
 <!-- Pagina del tema Scuola, affondo sui giovani a rischio: composta dagli output
-     del modulo scuola_abband_neet (2026-09-10). -->
+     del modulo scuola_abband_neet (2026-09-10) e, dal 2026-11-27, del modulo
+     scuola_dispersione_eccellenza (INVALSI). -->
 
 ```{r}
 #| label: setup
@@ -42,26 +44,36 @@ library(here)
 library(dplyr)
 library(ggplot2)
 library(ggiraph)
-library(ggtext)    # element_textbox nei temi dei plot salvati
+library(ggtext) # element_textbox nei temi dei plot salvati
 library(scales)
 library(glue)
-library(sf)        # la mappa è un ggplot con geom_sf
+library(sf) # la mappa è un ggplot con geom_sf
 library(flextable) # le tabelle salvate in rds si stampano solo col pacchetto caricato
 library(downloadthis)
 
 dir_disp <- here::here("moduli", "scuola_abband_neet", "output")
+dir_disp_ecc <- here::here("moduli", "scuola_dispersione_eccellenza", "output") # INVALSI, dal 2026-11-27
 
-source(here::here("R", "sito.R"))     # bottoni CSV + Excel (f_scarica_dati, f_bottoni_dati)
-source(here::here("R", "grafici.R"))  # f_girafe: girafe standard (tooltip + hover bordeaux)
+source(here::here("R", "sito.R")) # bottoni CSV + Excel (f_scarica_dati, f_bottoni_dati)
+source(here::here("R", "grafici.R")) # f_girafe: girafe standard (tooltip + hover bordeaux)
 ```
 
 ## In sintesi
 
+<!-- VECCHIO (sostituito 2026-11-27):
 + Il **ritardo scolastico** (più anni dell'età regolare, per bocciature o per l'inserimento in classe inferiore) è il primo segnale della dispersione: 2,8% alla primaria, 8,6% alle medie, quasi 20% alle superiori, dove chi è in ritardo tende poi a uscire. 
+-->
+<!-- NUOVO 2026-11-27 -->
++ Il **ritardo scolastico** (più anni dell'età regolare, per bocciature o per l'inserimento in classe inferiore) è il primo segnale della dispersione: 2,8% alla primaria, 8,6% alle medie, quasi 20% alle superiori (in Italia 16%), dove chi è in ritardo tende poi a uscire.
 
 <!-- + Il **ritardo scolastico** (avere più anni dell'età regolare) riguarda il 2,8% degli alunni alla primaria, l'8,6% alle medie e quasi il 20% alle superiori: il salto avviene all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso. -->
 
-+ L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) e in matematica (41%), più della media regionale e in crescita dal 2018. Pur non riflesso da bocciature (i.e. trend sul ritardo), una parte degli studenti avanza nel percorso senza acquisire le basi. Il **rischio di dispersione scolastica implicita** dipende da vari fattori, incluso lo stato socio-economico e culturale, e il background migratorio -- le prove INVALSI rilevano per altro una **distinzione tra chi è arrivato da poco e i nati in Italia da genitori stranieri**.
+<!-- VECCHIO (sostituito 2026-11-27):
++ L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) e in matematica (41%), più della media regionale e in crescita dal 2018. Pur non riflesso da bocciature (i.e. trend sul ritardo), una parte degli studenti avanza nel percorso senza acquisire le basi. Il **rischio di dispersione scolastica implicita** dipende da vari fattori, incluso lo stato socio-economico e culturale, e il background migratorio, le prove INVALSI rilevano per altro una **distinzione tra chi è arrivato da poco e i nati in Italia da genitori stranieri**.
+-->
+<!-- NUOVO 2026-11-27 -->
++ L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) o in matematica (41%), più della media regionale e in crescita dal 2018.   
+Il nucleo più fragile è costituito da studenti con difficoltà in 3 materie fondamentali insieme (italiano, matematica e inglese), i.e. il **rischio di dispersione implicita**. Si tratta di uno su dieci (10,3%): più i maschi (13%) che le femmine (7%), più chi è nato all'estero (16,5%) che i nativi (8,4%). Ritardo e competenze non vanno di pari passo: a Parma in terza media il ritardo sale mentre il rischio di dispersione implicita scende.
 
 + L'abbandono scolastico vero e proprio (***ELET***: chi ha lasciato senza diploma né qualifica) è ormai una quota piccola, in Emilia-Romagna il 6% dei 18-24enni, sotto l'obiettivo europeo (9% entro il 2030): **il grosso dei giovani fermi non ha lasciato la scuola, ma ha finito di studiare e non è entrato nel lavoro**. E si rileva una differenza di genere: lasciano la scuola più i ragazzi, restano fuori dal lavoro più le ragazze.
 
@@ -69,16 +81,31 @@ source(here::here("R", "grafici.R"))  # f_girafe: girafe standard (tooltip + hov
 
 <!-- + Per chi interviene: il momento critico è la terza media e l'ingresso alle superiori; il divario è tra chi è arrivato da poco dall'estero e tutti gli altri, non tra italiani e stranieri. -->
 
-## Dispersione scolastica
+<!-- VECCHIO (sostituito 2026-11-27):
+## Un segnale della dispersione scolastica
 
 Per "dispersione scolastica" si intende l'**insieme dei percorsi che si inceppano prima del traguardo**: frequenze irregolari, bocciature e ritardi, interruzioni, fino all'abbandono vero e proprio. 
 
 ### Il ritardo scolastico
+-->
+<!-- NUOVO 2026-11-27 -->
+## I segnali di rischio: definizioni
 
-Quasi un alunno su cinque alle superiori, e quasi uno su dodici alle medie, ha più anni dell'età regolare per la sua classe: il ritardo raddoppia all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso.
+Per "dispersione scolastica" si intende l'**insieme dei percorsi che si inceppano prima del traguardo**: frequenze irregolari, bocciature e ritardi, interruzioni, fino all'abbandono vero e proprio. In questa pagina si distinguono:
+
++ la **dispersione esplicita**: chi lascia la scuola senza diploma né qualifica, misurata con l'abbandono precoce (ELET, 18-24enni);
++ la **dispersione implicita**: chi arriva alla fine delle superiori senza le competenze di base, misurata dalle prove INVALSI di quinta superiore;
++ i **segnali di rischio**, che le anticipano: il ritardo scolastico e le competenze insufficienti già in terza media. Quando in terza media le difficoltà riguardano insieme italiano, matematica e inglese, INVALSI parla di **rischio di dispersione implicita**.
+
+## Il ritardo scolastico
+
+Quasi un alunno su cinque alle superiori, e quasi uno su dodici alle medie, ha più anni dell'età regolare per la sua classe: il ritardo raddoppia all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso. <!-- NUOVO 2026-11-27 --> In Italia il ritardo alle superiori è più basso.
+
+<!-- COMMENTATO 2026-11-27: il dettaglio per anno di corso esce dalla pagina, restano i trend storici (più coerenti con il resto). Chunk con eval: false perché knitr esegue i chunk anche dentro i commenti HTML.
 
 ```{r}
 #| label: plot_ritardo_corso_pr_er
+#| eval: false
 #| output: true
 #| fig-height: 6
 
@@ -88,8 +115,13 @@ f_girafe(readRDS(file.path(dir_disp, "plot_ritardo_corso_pr_er.rds")))
 ::: {.text-end}
 ```{r}
 #| label: dl_plot_ritardo_corso_pr_er
+#| eval: false
 #| output: true
-f_bottoni_dati("ritardo_corso_prov_er", dir_disp, rds = "plot_ritardo_corso_pr_er")
+f_bottoni_dati(
+  "ritardo_corso_prov_er",
+  dir_disp,
+  rds = "plot_ritardo_corso_pr_er"
+)
 ```
 :::
 
@@ -97,9 +129,13 @@ f_bottoni_dati("ritardo_corso_prov_er", dir_disp, rds = "plot_ritardo_corso_pr_e
 ### Osservazioni
 Alle medie Parma sta sopra la media regionale, coerentemente con la quota più alta di alunni arrivati dall'estero. Dal terzo anno delle superiori la quota di ritardo scende, ma perché gli iscritti stessi diminuiscono (a Parma dai 5.000 della prima ai 3.300 della quinta): chi esce era più spesso in ritardo. I dati non distinguono i tre canali di uscita: la fine dell'obbligo a 16 anni, il passaggio ai percorsi triennali di formazione professionale (IeFP) negli enti regionali, fuori dal perimetro delle scuole, e l'abbandono vero e proprio. Una parte esce verso una qualifica, non verso il nulla.
 
+[NUOVO 2026-11-27]
+In Italia il ritardo alle superiori parte più basso (14% in prima, contro il 18-20% di Parma e della regione) e cresce fino alla quinta, mentre a Parma e in regione scende dal terzo anno. È compatibile con uscite più frequenti dopo il biennio, anche verso la formazione professionale, ma questi dati non permettono di verificarlo.
+
 _NB: Fonte MIM, dati per singola scuola (statali e paritarie, esclusi serali e corsi per adulti), a.s. 2024/25. È in ritardo chi ha più anni dell'età regolare per la classe (età al 31/12), per bocciature o per l'inserimento in una classe inferiore all'arrivo dall'estero. Non conta chi ha già lasciato la scuola._
 
 :::
+FINE COMMENTATO 2026-11-27 -->
 
 
 Nel trend decennale del ritardo, si osserva una generale inversione di tendenza a partire dal 2020/21 - in parte dovuta all'ordinanza che a fine 2019/20 ha ammesso tutti alla classe successiva, senza bocciature.  
@@ -118,17 +154,27 @@ f_girafe(readRDS(file.path(dir_disp, "plot_ritardo_trend_pr_er.rds")))
 ```{r}
 #| label: dl_plot_ritardo_trend_pr_er
 #| output: true
-f_bottoni_dati("ritardo_trend_prov_er", dir_disp, rds = "plot_ritardo_trend_pr_er")
+f_bottoni_dati(
+  "ritardo_trend_prov_er",
+  dir_disp,
+  rds = "plot_ritardo_trend_pr_er"
+)
 ```
 :::
 
 ::: {.callout-note collapse="true"}
 ### Osservazioni
+<!-- VECCHIO (sostituito 2026-11-27):
 In dieci anni il ritardo alle superiori a Parma è sceso dal 22% al 19%, alle medie dal 10% all'8,6%; alla primaria è fermo attorno al 3%. Dopo il gradino del 2020/21 i percorsi divergono: alle superiori Parma e regione risalgono insieme, alle medie Parma risale molto di più.
+-->
+<!-- NUOVO 2026-11-27 -->
+In dieci anni il ritardo alle superiori è sceso a Parma dal 22% al 19% e in Italia dal 23% al 16%; alle medie, a Parma, dal 10% all'8,6%; alla primaria è fermo attorno al 3%. Dopo il gradino del 2020/21 i percorsi divergono: alle superiori Parma e regione risalgono, l'Italia no; alle medie Parma risale molto più della regione e dell'Italia (8,6% contro 6,8% e 6,5%).
 
-_NB: Fonte MIM, a.s. 2015/16-2024/25, stessa definizione del grafico precedente. L'ordinanza di fine 2019/20 ha azzerato le bocciature per un anno: il salto del 2020/21 è un effetto una tantum, il confronto va fatto tra il prima e il dopo, non attraverso._
+<!-- VECCHIO (sostituito 2026-11-27, il "grafico precedente" per anno di corso è commentato): _NB: Fonte MIM, a.s. 2015/16-2024/25, stessa definizione del grafico precedente. ... -->
+_NB: Fonte MIM, dati per singola scuola (statali e paritarie, esclusi serali e corsi per adulti), a.s. 2015/16-2024/25. È in ritardo chi ha più anni dell'età regolare per la classe (età al 31/12), per bocciature o per l'inserimento in una classe inferiore all'arrivo dall'estero. Non conta chi ha già lasciato la scuola. L'ordinanza di fine 2019/20 ha azzerato le bocciature per un anno: il salto del 2020/21 è un effetto una tantum, il confronto va fatto tra il prima e il dopo, non attraverso._
 <!-- è il punto da approfondire, a partire dal ruolo degli inserimenti di alunni arrivati dall'estero.  -->
 <!-- Il calo di lungo periodo del ritardo, insieme al peggioramento delle competenze visto sopra, indica che **si boccia meno ma non si impara di più**: è quella che INVALSI chiama dispersione implicita, studenti che avanzano fino al diploma senza le competenze di base. -->
+<!-- NOTA 2026-11-27: la frase sopra regge per il trend nel tempo, ma tra territori ritardo e dispersione implicita non si ordinano allo stesso modo (v. "Stessi ragazzi, due misure"). -->
 
 
 :::
@@ -149,7 +195,11 @@ f_girafe(readRDS(file.path(dir_disp, "mappa_ritardo_sec1_comuni_pr.rds")))
 ```{r}
 #| label: dl_mappa_ritardo_sec1_comuni_pr
 #| output: true
-f_bottoni_dati("ritardo_comuni_pr", dir_disp, rds = "mappa_ritardo_sec1_comuni_pr")
+f_bottoni_dati(
+  "ritardo_comuni_pr",
+  dir_disp,
+  rds = "mappa_ritardo_sec1_comuni_pr"
+)
 ```
 :::
 
@@ -162,12 +212,195 @@ _NB: Fonte MIM, a.s. 2024/25, secondaria di I grado. Il comune è quello della s
 
 ## Dispersione implicita: trend positivo ma non per tutti
 
+<!-- VECCHIO (sostituito 2026-11-27):
 INVALSI chiama _dispersione implicita_ quella di chi ottiene il titolo senza le competenze di base che dovrebbe certificare (livelli 1-2 sia in italiano sia in matematica, inglese sotto il B1). Alla fine delle superiori, nel 2026, riguarda il 6% dei diplomandi in Italia, il valore più basso dal 2019, e meno del 5% in Emilia-Romagna; il divario è tra licei (3%) e istituti professionali (18%). La stessa misura, calcolata in terza media come _rischio di dispersione implicita_, è al 12% in Italia e scende dal 2022; l'Emilia-Romagna è tra le regioni sotto il 10%.
+-->
+<!-- VECCHIO (prima versione 2026-11-27, troppo densa):
+INVALSI chiama _dispersione implicita_ quella di chi ottiene il titolo senza le competenze di base che dovrebbe certificare: livelli 1-2 sia in italiano sia in matematica, e inglese sotto il B1. In terza media, con l'inglese sotto l'A2, si parla di _rischio di dispersione implicita_. A Parma, nel 2024/25, è a rischio il 10,3% dei ragazzi di terza media, poco più che in regione (9,3%) e meno che in Italia (12,3%); alla fine delle superiori la quota è del 4,3%. Per l'Italia il Rapporto INVALSI 2026 [@RapportoProveINVALSI] indica un nuovo calo nel 2025/26, al 6% dei diplomandi: i dati per provincia arrivano per ora al 2024/25.
+-->
+<!-- VECCHIO (sostituito 2026-11-27, termini rivisti):
+La **dispersione implicita** riguarda chi resta a scuola, e magari arriva al diploma, senza le competenze di base: è in difficoltà insieme in italiano, matematica e inglese.
+
+A Parma, nel 2024/25, è in questa condizione **un ragazzo di terza media su dieci** (10,3%): poco più che in regione (9,3%), meno che in Italia (12,3%). Alla fine delle superiori la quota scende al 4,3%.
+-->
+<!-- NUOVO 2026-11-27 -->
+La **dispersione implicita** riguarda chi resta a scuola, e magari arriva al diploma, senza le competenze di base: è in difficoltà insieme in italiano, matematica e inglese.
+
+In terza media, dove il titolo non è ancora in gioco, si parla di **rischio di dispersione implicita**: a Parma, nel 2024/25, riguarda **un ragazzo su dieci** (10,3%), poco più che in regione (9,3%), meno che in Italia (12,3%). Alla fine delle superiori la dispersione implicita vera e propria scende al 4,3%.
+
+::: {.callout-note collapse="true"}
+### Come si misura
+<!-- VECCHIO (sostituito 2026-11-27): ... In terza media, dove il titolo non è ancora in gioco, INVALSI la chiama _rischio_ di dispersione implicita; in questa pagina, per semplicità, si usa sempre "dispersione implicita". ... -->
+INVALSI conta gli studenti che nelle prove si fermano ai livelli 1-2 (su 5) sia in italiano sia in matematica e che in inglese non raggiungono il livello A2 (terza media) o B1 (quinta superiore). La misura è la stessa nei due gradi, cambia il nome: _rischio di dispersione implicita_ in terza media, _dispersione implicita_ alla fine delle superiori, quando il diploma certifica competenze che lo studente non ha. I dati per provincia arrivano al 2024/25; per l'Italia il Rapporto INVALSI 2026 [@RapportoProveINVALSI] indica un nuovo calo nel 2025/26, al 6% dei diplomandi.
+:::
+
+<!-- NUOVO 2026-11-27: un grado per sezione, ciascuno con la sua misura (prima: grafici a due pannelli in "Stessi ragazzi, due misure" e "Il confronto tra province"; il blocco sostituito era tutto della stessa giornata) -->
+### Terza media: rischio di dispersione implicita
+
+Il ritardo dice chi inciampa nel percorso, il rischio di dispersione implicita chi va avanti senza le basi. Misurati sugli stessi ragazzi di terza media, raccontano due storie diverse.
+
+::: {.panel-tabset}
+
+## Rischio di dispersione implicita (INVALSI)
+
+```{r}
+#| label: plot_disp_trend_sec1_pr_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_trend_sec1_pr_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_trend_sec1_pr_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_trend_sec1_pr_er"
+)
+```
+:::
+
+## Ritardo (MIM)
+
+```{r}
+#| label: plot_ritardo_classi_sec1_pr_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp, "plot_ritardo_classi_sec1_pr_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_ritardo_classi_sec1_pr_er
+#| output: true
+f_bottoni_dati(
+  "ritardo_classi_prov_er",
+  dir_disp,
+  rds = "plot_ritardo_classi_sec1_pr_er"
+)
+```
+:::
+
+## Per provincia (INVALSI)
+
+```{r}
+#| label: plot_disp_prov_sec1_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec1_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_prov_sec1_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_prov_sec1_er"
+)
+```
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+### Osservazioni
+Dal 2020/21 il rischio di dispersione implicita scende ovunque: a Parma dal 12,3% al 10,3%, sempre circa un punto sopra la regione. Nello stesso periodo il ritardo sale, dall'8,3% al 10%: ritardo e competenze non vanno insieme. Anche i territori si ordinano in modo diverso: l'Italia ha meno ritardo dell'Emilia-Romagna (7,3% contro 7,9%) ma più rischio di dispersione implicita (12,3% contro 9,3%). Il ritardo riflette le scelte della scuola (bocciature) e gli arrivi dall'estero (inserimenti in classi inferiori), il rischio di dispersione implicita gli apprendimenti: non si sostituiscono.
+
+Tra le province Parma è terza in regione, dopo Ferrara e Piacenza.
+
+_NB: Rischio di dispersione implicita: fonte INVALSI, open data "Eccellenza accademica e dispersione scolastica implicita" (agg. dicembre 2025), percentuali sugli studenti con tutte e quattro le prove valide (italiano, matematica, inglese lettura e ascolto): chi era assente, probabilmente più fragile, non è contato. Serie dal 2020/21: il 2019/20 manca (prove non svolte) e gli anni precedenti non sono confrontabili. Il file non dà un margine d'errore: scarti di 1-2 punti tra province non vanno letti come differenze. Ritardo: fonte MIM, iscritti di III media (statali e paritarie, esclusi serali e corsi per adulti). Le popolazioni sono quasi uguali ma non identiche; stessa scala nei due grafici._
+:::
+
+### Quinta superiore: dispersione implicita
+
+Alla fine delle superiori la stessa misura diventa dispersione implicita: diplomandi senza le competenze che il titolo dovrebbe certificare.
+
+::: {.panel-tabset}
+
+## Dispersione implicita (INVALSI)
+
+```{r}
+#| label: plot_disp_trend_sec2_pr_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_trend_sec2_pr_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_trend_sec2_pr_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_trend_sec2_pr_er"
+)
+```
+:::
+
+## Ritardo (MIM)
+
+```{r}
+#| label: plot_ritardo_classi_sec2_pr_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp, "plot_ritardo_classi_sec2_pr_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_ritardo_classi_sec2_pr_er
+#| output: true
+f_bottoni_dati(
+  "ritardo_classi_prov_er",
+  dir_disp,
+  rds = "plot_ritardo_classi_sec2_pr_er"
+)
+```
+:::
+
+## Per provincia (INVALSI)
+
+```{r}
+#| label: plot_disp_prov_sec2_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec2_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_prov_sec2_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_prov_sec2_er"
+)
+```
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+### Osservazioni
+Parma sta sotto la regione quasi in tutta la serie. Il rialzo del 2024/25 c'è anche in regione e in Italia (dal 6,6% all'8,7%), quindi non è un fatto locale. Il ritardo è simile ovunque (17-18%), mentre la dispersione implicita in Italia è il doppio che a Parma. Tra le province Parma è nella metà bassa.
+
+_NB: Stesse fonti e cautele della terza media; in inglese la soglia è il livello B1 invece dell'A2. Ritardo: iscritti di V superiore._
+:::
 
 
 ### Le competenze in terza media segnalano il rischio dispersione
 
+<!-- VECCHIO (sostituito 2026-11-27):
 Per provincia esiste una misura più larga: la **quota di studenti di terza media che non raggiunge il livello adeguato in italiano o in matematica**. Nel 2024 a Parma erano quattro su dieci, più della media regionale e in crescita dal 2018.
+-->
+<!-- NUOVO 2026-11-27 -->
+Per provincia esiste anche una misura più larga, nel Bes dell'ISTAT: la **quota di studenti di terza media che non raggiunge il livello adeguato in italiano o in matematica**, una materia alla volta. Nel 2024 a Parma erano quattro su dieci, più della media regionale e in crescita dal 2018. Due misure, due soglie: il Bes conta chi è debole in una materia, INVALSI isola chi è in difficoltà in tutte e tre. Le province però si ordinano allo stesso modo: Parma dopo Ferrara e Piacenza, sopra la media regionale.
 
 
 ::: {.panel-tabset}
@@ -194,7 +427,11 @@ f_girafe(readRDS(file.path(dir_disp, "plot_competenze_prov_er_2018.rds")))
 ```{r}
 #| label: dl_plot_competenze_prov_er
 #| output: true
-f_bottoni_dati("bes_istruzione_prov_er", dir_disp, rds = "plot_competenze_prov_er")
+f_bottoni_dati(
+  "bes_istruzione_prov_er",
+  dir_disp,
+  rds = "plot_competenze_prov_er"
+)
 ```
 :::
 
@@ -204,10 +441,52 @@ f_bottoni_dati("bes_istruzione_prov_er", dir_disp, rds = "plot_competenze_prov_e
 Nel 2024 **a Parma quattro studenti su dieci non raggiungono il livello adeguato** (39% in italiano, 41% in matematica), sopra la media regionale. Rispetto al 2018 la quota è salita di 7-8 punti, come in regione e in Italia: il peggioramento è generale, non parmense. 
 <!-- Il divario di genere è speculare: i maschi peggio in italiano (45%), le femmine in matematica (42%). -->
 
-_NB: Fonte ISTAT, Bes dei territori, indicatori "competenza alfabetica / numerica non adeguata": % di studenti di III media che nelle prove INVALSI si fermano ai livelli 1 e 2 (su 5), cioè sotto il livello 3 che corrisponde ai traguardi previsti; una materia per volta, conteggio su tutti gli studenti, confronti affidabili. Non è il "rischio di dispersione implicita" del Rapporto INVALSI, che richiede livelli bassi in entrambe le materie e in inglese. Qui le due misure non si confrontano e possono muoversi in direzioni diverse._
+_NB: Fonte ISTAT, Bes dei territori, indicatori "competenza alfabetica / numerica non adeguata": % di studenti di III media che nelle prove INVALSI si fermano ai livelli 1 e 2 (su 5), cioè sotto il livello 3 che corrisponde ai traguardi previsti; una materia per volta, conteggio su tutti gli studenti, confronti affidabili. Non è il "rischio di dispersione implicita" del Rapporto INVALSI, che richiede livelli bassi in entrambe le materie e in inglese. Le due misure hanno soglie e basi diverse: non si sommano né si sottraggono, ma si possono confrontare come classifica tra territori._
+<!-- VECCHIO (sostituito 2026-11-27), ultima frase del NB: "Qui le due misure non si confrontano e possono muoversi in direzioni diverse." -->
+:::
+
+<!-- NUOVO 2026-11-27 -->
+### Chi è più fragile: genere e indirizzo
+
+::: {.panel-tabset}
+
+## Per genere
+
+```{r}
+#| label: tab_disp_genere
+#| output: true
+readRDS(file.path(dir_disp_ecc, "disp_genere_tab_ft.rds"))
+```
+
+## Per indirizzo (regione)
+
+```{r}
+#| label: tab_disp_indirizzo
+#| output: true
+readRDS(file.path(dir_disp_ecc, "disp_indirizzo_tab_ft.rds"))
+```
+
+:::
+
+::: {.text-end}
+```{r}
+#| label: dl_tab_disp
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "disp_genere_tab_ft"
+)
+```
+:::
+
+::: {.callout-note collapse="true"}
+### Osservazioni
+In terza media a Parma il rischio di dispersione implicita riguarda il 13,1% dei ragazzi e il 7,4% delle ragazze: un divario più ampio che in regione (10,9% contro 7,6%), lo stesso squilibrio che si ritrova nell'abbandono (ELET). Alla fine delle superiori la fragilità sta negli istituti professionali: in regione ne è colpito il 17-24% dei diplomandi, contro il 2-4% di tecnici e licei. Nei tecnici l'Emilia-Romagna fa molto meglio dell'Italia (2-4% contro 10-11%). Il dettaglio per indirizzo non esiste per provincia.
 :::
 
 
+<!-- VECCHIO (sostituito 2026-11-27 dalla sezione "Gli alunni arrivati dall'estero" qui sotto):
 ::: {.callout-note .metodo collapse="false" #arrivati-estero}
 #### Nota metodologica: gli alunni arrivati dall'estero
 
@@ -216,6 +495,40 @@ In Italia, alla fine della terza media, è a rischio di dispersione implicita il
 Alla fine delle superiori il divario scompare (5,9% contro 5,7%), ma secondo il Report INVALSI molti ragazzi di origine straniera hanno lasciato la scuola prima, e al diploma arriva un gruppo selezionato.
 
 _NB: Rapporto INVALSI 2026 [@RapportoProveINVALSI], dati nazionali: la distinzione per luogo di nascita non esiste a livello provinciale. La quota di alunni con cittadinanza non italiana (dati MIM) comprende nati all'estero e nati in Italia._
+:::
+-->
+
+<!-- NUOVO 2026-11-27: da nota metodologica a sezione (ora ci sono i dati per Parma); l'ancora #arrivati-estero resta -->
+## Gli alunni arrivati dall'estero {#arrivati-estero}
+
+A Parma più di un alunno su cinque ha [cittadinanza non italiana](scuola.qmd#gli-alunni-con-cittadinanza-non-italiana), seconda provincia in regione. Ma la cittadinanza mette insieme due gruppi molto diversi: chi è nato all'estero ed è arrivato durante il percorso scolastico, e chi è nato in Italia da genitori stranieri. Le prove INVALSI li distinguono, e lo fanno anche per provincia: **il fattore di rischio principale non è la cittadinanza ma l'arrivo recente, a partire dalla lingua**.
+
+```{r}
+#| label: plot_disp_origine_pr_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_origine_pr_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_origine_pr_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_origine_pr_er"
+)
+```
+:::
+
+::: {.callout-note collapse="true"}
+### Osservazioni
+In terza media, nel 2024/25, a Parma è a rischio di dispersione implicita il 16,5% dei nati all'estero, il doppio dei nativi (8,4%). Chi è nato in Italia da genitori stranieri sta in mezzo (11,9%), un po' sopra la media regionale (10,3%). Il divario è ancora più netto sul versante opposto: è eccellente il 25,7% dei nativi e il 5,3% dei nati all'estero. Per i nati all'estero la quota a Parma è scesa molto (dal 25,4% del 2020/21) ed è sotto la media regionale (21%).
+
+Alla fine delle superiori il divario scompare, ma secondo il Rapporto INVALSI [@RapportoProveINVALSI] molti ragazzi di origine straniera hanno lasciato la scuola prima, e al diploma arriva un gruppo selezionato.
+
+_NB: Fonte INVALSI, open data, a.s. 2024/25. Nati all'estero = I generazione, nati in Italia da genitori stranieri = II generazione. Eccellenti = livelli alti in italiano, matematica e inglese. La quota di alunni con cittadinanza non italiana (dati MIM) comprende entrambe le generazioni._
 :::
 
 ## L'entità del fenomeno dei NEET
@@ -297,7 +610,8 @@ _NB: Fonte ISTAT. ELET = 18-24enni con al più la licenza media e fuori da ogni 
 ## Possibili approfondimenti
 
 1. Dettagliare il profilo di chi abbandona davvero: età, genere, origine, indirizzo di studi, territorio (cfr. nuovo indicatori Istat sulla `povertà educativa`). 
-2. Capire meglio il nesso tra ritardo e origine straniera (importante distinzione tra nati all'estero e nati in Italia da genitori stranieri).
+<!-- VECCHIO (sostituito 2026-11-27): 2. Capire meglio il nesso tra ritardo e origine straniera (importante distinzione tra nati all'estero e nati in Italia da genitori stranieri). -->
+2. Capire meglio il nesso tra ritardo e origine straniera: le prove INVALSI danno ora il rischio di dispersione implicita (terza media) per luogo di nascita anche per Parma (v. [Gli alunni arrivati dall'estero](#arrivati-estero)); manca l'incrocio con il ritardo, che richiede gli iscritti MIM per età e cittadinanza insieme.
 <!-- 3. Esplorare la seconda chance: chi rientra in formazione attraverso corsi serali, centri per adulti e percorsi professionali, e con quali esiti. -->
 <!-- 4. Il territorio: dove il rischio di dispersione si concentra, in relazione alla fragilità economica e sociale dei comuni. -->
 
