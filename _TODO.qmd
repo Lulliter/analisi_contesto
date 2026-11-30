@@ -168,8 +168,8 @@ ___
   - [ ] ritardo × cittadinanza e dopo-Covid alle medie → incrocio per plesso di età e cittadinanza (iscritti MIM); coorti → anagrafe RER + iscritti IeFP; seconda chance → modulo `formaz_e_rientro`
 
 ### modulo `formaz_e_rientro`
-- [ ] Sezione IeFP: tabella/mappa dell'offerta 2026/27 a Parma dagli allegati regionali; iscritti per provincia quando arriva la richiesta n. 2
-- [ ] Sezione esiti, quando ci sono le fonti
+- [x] Sezione IeFP: tabella/mappa dell'offerta 2026/27 a Parma dagli allegati regionali; iscritti per provincia quando arriva la richiesta n. 2
+  - [ ] chiesti a Ballabeni iscritti IeFP per anno di corso, enti e scuole (30/11/2026)
 - [ ] (forse) rinominare il modulo: la pagina è ora `formaz_prof.qmd`, gli adulti in `_adulti_scuola.qmd`
 
 ### modulo `educ_ia`

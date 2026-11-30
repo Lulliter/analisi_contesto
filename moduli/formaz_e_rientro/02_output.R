@@ -1,13 +1,19 @@
 # ___________________________________________________________________________
-# Modulo: formaz_e_rientro
-# Scopo:  la "seconda chance" nella provincia di Parma: quanti adulti tornano a
-#         scuola nei corsi serali (trend, con carcere e CPIA), quanto pesano
-#         rispetto alla secondaria ordinaria nelle province ER, chi sono
-#         (età, cittadinanza, tipo di istituto, anno di corso); prima, gli iscritti alle superiori
-#         per tipo di scuola (Emilia-Romagna e Parma, un a.s. ogni due)
-# Input:  output/*.rds (da 01_dati.R)
-# Output: output/plot_*.rds (ggplot; girafe() nella pagina) + .png
-#         output/tipi_scuola_ft.rds (flextable) + tipi_scuola.csv
+# Modulo: formaz_e_rientro — 02_output.R
+# Scopo:  la formazione professionale nella provincia di Parma (pagina formaz_prof.qmd):
+#         - iscritti alle superiori per tipo di scuola (Emilia-Romagna e Parma,
+#           un a.s. ogni due), più esplorazioni su tecnici e professionali (MIM)
+#         - IeFP: iscritti all'ultimo anno e qualificati negli enti di formazione
+#           accreditati e negli istituti professionali (dati Regione, a.s. 2022/23-2025/26)
+#         - la "seconda chance": quanti adulti tornano a scuola nei corsi serali
+#           (trend, con carcere e CPIA), quanto pesano rispetto alla secondaria
+#           ordinaria nelle province ER, chi sono (età, cittadinanza, tipo di
+#           istituto, anno di corso)
+# Input:  output/*.rds (da 01_dati.R; iefp_pr.rds da 00_prep_iefp_regione.R)
+# Output: output/tipi_scuola_ft.rds (flextable) + tipi_scuola.csv
+#         output/plot_iefp_trend_pr.rds + iefp_trend_pr.csv
+#         output/iefp_enti_ft.rds, iefp_scuole_ft.rds (flextable) + iefp_enti.csv, iefp_scuole.csv
+#         output/plot_rientro_*.rds (ggplot; girafe() nella pagina) + .png + csv
 # ___________________________________________________________________________
 
 # Setup -------------------------------------------------------------------
@@ -30,14 +36,35 @@ source(here("R", "grafici.R"))   # f_theme_sito*, f_caption_fonte, f_lab_as, f_s
 source(here("R", "formatting.R"))   # f_ft, f_ft_titolo_note
 
 # Parametri ---------------------------------------------------------------
-dir_mod <- here("moduli", "formaz_e_rientro", "output")
 
+# __ parametri comuni ----
+dir_mod <- here("moduli", "formaz_e_rientro", "output")
+COL_TERRITORI <- c("Parma" = ylw_lg, "Emilia-Romagna" = grn_md, "Altre province ER" = grey_sc)
+
+# __ parametri MIM: anni e fonte ----
 ANNO_PRIMO <- 2015   # a.s. 2015/16
 ANNO_ULTIMO <- 2024  # a.s. 2024/25
 CAP_MIM <- f_caption_fonte("MIM, Portale unico dei dati della scuola (scuole statali)")
 CAP_MIM_TREND <- f_caption_fonte("MIM, Portale unico dei dati della scuola (scuole statali; sezioni carcerarie rilevate dal 2017/18)")
 
-COL_TERRITORI <- c("Parma" = ylw_lg, "Emilia-Romagna" = grn_md, "Altre province ER" = grey_sc)
+# __ parametri MIM: tabella dei tipi di scuola ----
+# tabella dei tipi di scuola: a.s. mostrati (uno ogni due; si cambiano qui)
+ANNI_TAB  <- c(2016, 2018, 2020, 2022, 2024)
+ANNO_BASE <- 2018   # a.s. 2018/19: dal quale il MIM registra la IeFP a parte
+TIPI_PROF <- c("Professionali", "IeFP nei professionali")
+# esplorazioni: ordine dei tipi di scuola e tipi che sommano al totale (dalla bozza, 2026-10-30)
+ORDINE_TIPI <- c("Licei", "di cui scientifici", "di cui classici", "Tecnici", "Professionali",
+                 "IeFP nei professionali", "Totale")
+TIPI_TOTALE <- c("Licei", "Tecnici", "Professionali", "IeFP nei professionali")
+# righe: professionali e IeFP sommati, più il "di cui" IeFP come registrata dal MIM
+# (etichette pulite: gli asterischi di rimando alle note si aggiungono solo nelle flextable)
+PROF_IEFP       <- "Professionali e IeFP"
+IEFP_DI_CUI     <- "di cui IeFP"
+ORDINE_TIPI_TAB <- c("Licei", "Tecnici", PROF_IEFP, IEFP_DI_CUI, "Totale")
+# riga della IeFP in rosso: dato parziale (v. nota con asterisco)
+COL_IEFP <- seq_dummy_red[3]
+
+# __ parametri MIM: seconda chance (colori e profilo) ----
 # arancio = seconda chance (convenzione _parma_colors.R, 2026-09-23): tre tonalità
 # per le tre porte, le stesse in tutti i grafici del modulo. Niente giallo/grigio
 # (= Parma / altre province) e niente blu (= neutro)
@@ -50,20 +77,16 @@ LIVELLI_PROFILO <- c("minorenni", "18", "oltre 18",          # età
                      "professionale", "tecnico", "artistico/liceo", "altro", # tipo istituto
                      "1", "2", "3", "4", "5")               # anno di corso
 
-# tabella dei tipi di scuola: a.s. mostrati (uno ogni due; si cambiano qui)
-ANNI_TAB  <- c(2016, 2018, 2020, 2022, 2024)
-ANNO_BASE <- 2018   # a.s. 2018/19: dal quale il MIM registra la IeFP a parte
-TIPI_PROF <- c("Professionali", "IeFP nei professionali")
-# esplorazioni: ordine dei tipi di scuola e tipi che sommano al totale (dalla bozza, 2026-10-30)
-ORDINE_TIPI <- c("Licei", "di cui scientifici", "di cui classici", "Tecnici", "Professionali",
-                 "IeFP nei professionali", "Totale")
-TIPI_TOTALE <- c("Licei", "Tecnici", "Professionali", "IeFP nei professionali")
-# righe: professionali e IeFP sommati, più il "di cui" IeFP come registrata dal MIM
-PROF_IEFP       <- "Professionali e IeFP *"
-IEFP_DI_CUI     <- "di cui IeFP **"
-ORDINE_TIPI_TAB <- c("Licei", "Tecnici", PROF_IEFP, IEFP_DI_CUI, "Totale")
-# riga della IeFP in rosso: dato parziale (v. nota con asterisco)
-COL_IEFP <- seq_dummy_red[3]
+# __ parametri Regione ER: IeFP ----
+# IeFP (dati Regione, 00_prep_iefp_regione.R): a.s. mostrati; il 2026/27 resta fuori
+# finché mancano le scuole (Regione: circa aprile 2027)
+ANNO_PRIMO_IEFP  <- 2022   # a.s. 2022/23
+ANNO_ULTIMO_IEFP <- 2025   # a.s. 2025/26
+FONTE_RER_IEFP <- "Regione Emilia-Romagna, dati forniti su richiesta (novembre 2026)"
+CAP_RER_IEFP   <- f_caption_fonte(FONTE_RER_IEFP)
+# arancio come la seconda chance (stessa pagina): scuro = enti, medio = scuole
+COL_IEFP_ENTE <- c("Enti IeFP accreditati" = seq_factor_orange[7],
+                   "Istituti professionali in sussidiarietà" = seq_factor_orange[5])
 
 # 1. Carica dati pronti ----------------------------------------------------
 rientro_trend_pr <- readRDS(file.path(dir_mod, "rientro_trend_pr.rds"))
@@ -72,6 +95,7 @@ rientro_profilo_pr <- readRDS(file.path(dir_mod, "rientro_profilo_pr.rds"))
 iscritti_tipo_scuola <- readRDS(file.path(dir_mod, "iscritti_tipo_scuola.rds"))
 iscritti_tipo_utenza <- readRDS(file.path(dir_mod, "iscritti_tipo_utenza.rds"))
 iscritti_indirizzi   <- readRDS(file.path(dir_mod, "iscritti_indirizzi.rds"))
+iefp_pr <- readRDS(file.path(dir_mod, "iefp_pr.rds"))
 
 # __ esplora: i dati nuovi su tipi di scuola, indirizzi e utenza ----
 # paint(iscritti_tipo_scuola)
@@ -155,6 +179,11 @@ col_pct <- lab_pct
 
 # __ NON QUI 1/2 ----
 tipi_scuola_ft_OLD <- tipi_scuola |>
+  # rimandi alle note (le etichette nei Parametri sono pulite)
+  mutate(`Tipo di scuola` = case_match(`Tipo di scuola`,
+                                       PROF_IEFP   ~ paste0(PROF_IEFP, " *"),
+                                       IEFP_DI_CUI ~ paste0(IEFP_DI_CUI, " **"),
+                                       .default = `Tipo di scuola`)) |>
   mutate(across(all_of(col_as), as.numeric)) |>
   f_ft() |>
   # na_str ripetuto: questi colformat sovrascrivono quello di f_ft() e senza na_str le celle NA restano vuote
@@ -172,7 +201,7 @@ tipi_scuola_ft_OLD <- tipi_scuola |>
         ) |>
   bold(i = ~ `Tipo di scuola` == "Totale", j = setdiff(names(tipi_scuola), "Territorio")) |>
   # riga IeFP in rosso: dato parziale
-  color(i = ~ `Tipo di scuola` == IEFP_DI_CUI, j = setdiff(names(tipi_scuola), "Territorio"), color = COL_IEFP) |>
+  color(i = ~ `Tipo di scuola` == paste0(IEFP_DI_CUI, " **"), j = setdiff(names(tipi_scuola), "Territorio"), color = COL_IEFP) |>
   f_ft_titolo_note(
     titolo = paste0("Iscritti alle scuole superiori per tipo di scuola: Emilia-Romagna e provincia di Parma (",
                     f_lab_as_tab(min(ANNI_TAB)), "-", f_lab_as_tab(ANNO_ULTIMO), ")"),
@@ -193,7 +222,7 @@ tipi_scuola_ft_OLD
 # registrata dal MIM, v. callout Norma); l'asterisco passa alla riga dei professionali
 tipi_scuola_ft <- tipi_scuola |>
   filter(`Tipo di scuola` != IEFP_DI_CUI) |>
-  mutate(`Tipo di scuola` = if_else(`Tipo di scuola` == PROF_IEFP, paste0(PROF_IEFP, "*"), `Tipo di scuola`)) |>
+  mutate(`Tipo di scuola` = if_else(`Tipo di scuola` == PROF_IEFP, paste0(PROF_IEFP, " *"), `Tipo di scuola`)) |>
   mutate(across(all_of(col_as), as.numeric)) |>
   f_ft() |>
   # na_str ripetuto: questi colformat sovrascrivono quello di f_ft() e senza na_str le celle NA restano vuote
@@ -216,7 +245,7 @@ tipi_scuola_ft <- tipi_scuola |>
                     f_lab_as_tab(min(ANNI_TAB)), "-", f_lab_as_tab(ANNO_ULTIMO), ")"),
     note   = c("Fonte: MIM, Portale unico dei dati della scuola (scuole statali e paritarie)",
                "Gli alunni sono contati nella provincia della scuola; esclusi i corsi serali e le sezioni in carcere (adulti)",
-               "* Per la IeFP solo chi la frequenta negli istituti professionali (in sussidiarietà): il MIM non registra gli iscritti agli enti di formazione accreditati dalla Regione"
+               "* Per la IeFP solo chi la frequenta negli istituti professionali (in sussidiarietà): il MIM non registra gli iscritti agli enti IeFP accreditati dalla Regione (per Parma v. la sezione sulla IeFP, dati Regione)"
     )
   )
 
@@ -245,7 +274,8 @@ iscritti_tipo_scuola |>
   # select(territorio, tipo_scuola, alunni, pct_femmine) |>
   arrange(territorio, match(tipo_scuola, ORDINE_TIPI))
 
-# 3. Istruzione professionale ------------------------------------------------
+# 3. Tecnici e professionali nei dati MIM (esplorazioni, tutte le utenze) ----
+# NB: qui la IeFP è solo quella registrata dal MIM; quella della Regione è nella sezione 4
 
 # __ esplora: professionali e IeFP per a.s. (statali), e la loro somma ----
 # la IeFP del vecchio ordinamento ("ex integrativa") esce via via dopo il 2018/19: per i confronti
@@ -283,7 +313,107 @@ iscritti_indirizzi |>
   arrange(settore, desc(alunni)) |>
   print(n = Inf)
 
-# 4. Adulti negli istituti professionali --------------------------------------
+# 4. IeFP in provincia di Parma (dati Regione) --------------------------------
+# iscritti = iscritti alle classi conclusive (3° anno qualifica, 4° diploma), v. intestazione
+# di 00_prep_iefp_regione.R
+
+# __ plot_iefp_trend_pr ----
+# enti e scuole insieme, solo qualifica: il diploma (4° anno) nelle scuole ha un solo
+# a.s. e sta nelle tabelle
+iefp_trend_pr <- iefp_pr |>
+  filter(percorso == "qualifica", anno_inizio <= ANNO_ULTIMO_IEFP) |>
+  select(tipo_ente, anno_inizio, anno, iscritti, qualificati)
+iefp_trend_pr
+
+iefp_trend_prep <- iefp_trend_pr |>
+  # etichetta per la legenda: "Enti IeFP accreditati" (termine unico della pagina); tipo_ente resta il nome del dato
+  mutate(tipo_lbl = factor(if_else(tipo_ente == "Enti di formazione accreditati", "Enti IeFP accreditati", tipo_ente),
+                           levels = names(COL_IEFP_ENTE)),
+         tooltip  = glue("{tipo_lbl} {anno}: {iscritti} iscritti all'ultimo anno, {qualificati} qualificati"))
+iefp_trend_prep
+
+# totale per a.s., etichetta sopra la barra
+iefp_trend_tot <- iefp_trend_prep |>
+  summarise(iscritti = sum(iscritti), .by = anno)
+iefp_trend_tot
+
+plot_iefp_trend_pr <- iefp_trend_prep |>
+  ggplot(aes(x = anno, y = iscritti, fill = tipo_lbl)) +
+  geom_col_interactive(aes(tooltip = tooltip, data_id = tipo_lbl), width = 0.6) +
+  # valori dentro i segmenti, totale sopra la barra
+  geom_text(aes(label = iscritti), position = position_stack(vjust = 0.5),
+            color = "white", size = 4) +
+  geom_text(data = iefp_trend_tot, aes(x = anno, y = iscritti, label = iscritti),
+            inherit.aes = FALSE, vjust = -0.5, size = 4) +
+  # ultima tacca sopra il totale più alto
+  f_scale_y_tacche(iefp_trend_tot$iscritti, passo = 200) +
+  scale_fill_manual(values = COL_IEFP_ENTE) +
+  f_theme_sito() +
+  labs(
+    title = str_wrap(glue("Iscritti all'ultimo anno della qualifica IeFP nella provincia di Parma (a.s. {f_lab_as(ANNO_PRIMO_IEFP)}-{f_lab_as(ANNO_ULTIMO_IEFP)})"), 55),
+    subtitle = "Indicatore: n. di iscritti al 3° anno dei percorsi IeFP per la qualifica; negli istituti professionali anche gli studenti del quinquennio con percorso personalizzato verso la qualifica",
+    caption = CAP_RER_IEFP, x = "", y = ""
+  )
+
+plot_iefp_trend_pr
+
+# __ iefp_enti_ft, iefp_scuole_ft ----
+# una tabella per tipo di ente (tabset nella pagina), stesse colonne;
+# % arrotondate a 1 decimale nei dati (csv), senza decimali nella tabella
+f_iefp_tab <- function(df) {
+  df |>
+    filter(anno_inizio <= ANNO_ULTIMO_IEFP) |>
+    mutate(percorso = if_else(percorso == "qualifica", "qualifica (3° anno)", "diploma (4° anno)"),
+           pct_stranieri   = round(100 * iscritti_stranieri / iscritti, 1),
+           pct_qualificati = round(100 * qualificati / iscritti, 1)) |>
+    select(`a.s.` = anno, Percorso = percorso, `Iscritti all'ultimo anno` = iscritti,
+           `% stranieri` = pct_stranieri, `Qualificati o diplomati` = qualificati,
+           `% qualificati o diplomati` = pct_qualificati)
+}
+
+f_iefp_ft <- function(df, titolo, note) {
+  df |>
+    f_ft() |>
+    colformat_double(j = c("% stranieri", "% qualificati o diplomati"),
+                     digits = 0, suffix = "%", na_str = "N.D.") |>
+    merge_v(j = "a.s.") |>
+    valign(j = "a.s.", valign = "top") |>
+    # iscritti in grassetto; % stranieri su sfondo viola pallido (convenzione _parma_colors.R: viola = stranieri)
+    bold(j = "Iscritti all'ultimo anno", part = "body") |>
+    bg(j = "% stranieri", bg = seq_dummy_purple[1], part = "body") |>
+    f_ft_titolo_note(titolo = titolo, note = note)
+}
+
+NOTA_IEFP <- c(paste0("Fonte: ", FONTE_RER_IEFP),
+               "Iscritti alle classi conclusive: 3° anno per la qualifica, 4° per il diploma; le % di qualificati sono sugli iscritti all'ultimo anno (non contano chi è uscito prima)")
+
+iefp_enti <- iefp_pr |>
+  filter(tipo_ente == "Enti di formazione accreditati") |>
+  f_iefp_tab()
+iefp_enti
+
+iefp_enti_ft <- f_iefp_ft(
+  iefp_enti,
+  titolo = glue("Enti IeFP accreditati, provincia di Parma (a.s. {f_lab_as(ANNO_PRIMO_IEFP)}-{f_lab_as(ANNO_ULTIMO_IEFP)})"),
+  note   = c(NOTA_IEFP, "7 enti IeFP accreditati; ogni anno 19 corsi di qualifica e 3 di diploma")
+)
+iefp_enti_ft
+
+iefp_scuole <- iefp_pr |>
+  filter(tipo_ente == "Istituti professionali in sussidiarietà") |>
+  f_iefp_tab()
+iefp_scuole
+
+iefp_scuole_ft <- f_iefp_ft(
+  iefp_scuole,
+  titolo = glue("IeFP negli istituti professionali, provincia di Parma (a.s. {f_lab_as(ANNO_PRIMO_IEFP)}-{f_lab_as(ANNO_ULTIMO_IEFP)})"),
+  note   = c(NOTA_IEFP,
+             "Comprende le classi IeFP e gli studenti del quinquennio con percorso personalizzato verso la qualifica, già contati tra gli iscritti degli istituti professionali",
+             "4 istituti accreditati (5 nel 2022/23); il 4° anno (diploma) c'è dal 2025/26")
+)
+iefp_scuole_ft
+
+# 5. Adulti negli istituti professionali --------------------------------------
 
 # __ esplora: utenza per tipo di scuola (statali, ultimo a.s.) ----
 # adulti = serale + carcere; attese a Parma circa 9% nei professionali (269 serale + 27 carcere su 3.331)
@@ -302,7 +432,7 @@ iscritti_tipo_utenza |>
   pivot_wider(names_from = utenza, values_from = alunni, values_fill = 0) |>
   arrange(anno_inizio)
 
-# 5. Adulti che tornano a scuola (grafici) -------------------------------
+# 6. Adulti che tornano a scuola (grafici) -------------------------------
 
 # __ plot_rientro_porte_pr ----
 # Le tre porte del rientro nell'ultimo a.s.: CPIA (fonte propria), serali, carcere
@@ -439,7 +569,7 @@ plot_rientro_profilo_pr <- rientro_profilo_prep |>
 
 plot_rientro_profilo_pr
 
-# 6. Salva (rds per il sito + png; nome file = oggetto) --------------------
+# 7. Salva (rds per il sito + png; nome file = oggetto) --------------------
 saveRDS(tipi_scuola_ft, file.path(dir_mod, "tipi_scuola_ft.rds"))
 # csv per i bottoni: stesse righe della tabella del sito, senza il "di cui IeFP" (dal 2026-10-30)
 write_csv(tipi_scuola |> filter(`Tipo di scuola` != IEFP_DI_CUI), file.path(dir_mod, "tipi_scuola.csv"))
@@ -447,3 +577,9 @@ f_salva_plot(plot_rientro_porte_pr, "plot_rientro_porte_pr", dir_out = dir_mod, 
 f_salva_plot(plot_rientro_trend_pr, "plot_rientro_trend_pr", dir_out = dir_mod, height = 6)
 f_salva_plot(plot_rientro_incidenza_prov_er, "plot_rientro_incidenza_prov_er", dir_out = dir_mod, height = 6)
 f_salva_plot(plot_rientro_profilo_pr, "plot_rientro_profilo_pr", dir_out = dir_mod, height = 7)
+write_csv(iefp_trend_pr, file.path(dir_mod, "iefp_trend_pr.csv"))
+f_salva_plot(plot_iefp_trend_pr, "plot_iefp_trend_pr", dir_out = dir_mod, height = 6)
+write_csv(iefp_enti, file.path(dir_mod, "iefp_enti.csv"))
+saveRDS(iefp_enti_ft, file.path(dir_mod, "iefp_enti_ft.rds"))
+write_csv(iefp_scuole, file.path(dir_mod, "iefp_scuole.csv"))
+saveRDS(iefp_scuole_ft, file.path(dir_mod, "iefp_scuole_ft.rds"))
