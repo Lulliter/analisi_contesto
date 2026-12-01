@@ -182,7 +182,7 @@ ___
 - [ ] `_metadati.md` di `istat_cens_diplomi_profess`: i rimandi a `11b_clean` diventano `pop_titolo_studio/01_dati.R`
 
 ### modulo `ingresso_lavoro`
-> PS 2024-2027: imprescindibile saper fare rete tra istruzione superiore / università / aziende e comunità; focus sui giovani (Parma capitale dei giovani 2026) e sul mismatch domanda-formazione; sguardo su chi va all'estero
+> PS 2024-2027: imprescindibile saper fare rete tra istruzione superiore / università / aziende e comunità; focus sui giovani (Parma Capitale Europea della Gioventù 2027) e sul mismatch domanda-formazione; sguardo su chi va all'estero
 
 ___
 
