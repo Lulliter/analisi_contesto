@@ -77,13 +77,6 @@
     "text": "Possibili approfondimenti\n\nDettagliare il profilo di chi abbandona davvero: età, genere, origine, indirizzo di studi, territorio (cfr. nuovo indicatori Istat sulla povertà educativa). \nCapire meglio il nesso tra ritardo e origine straniera: le prove INVALSI danno ora il rischio di dispersione implicita (terza media) per luogo di nascita anche per Parma (v. Gli alunni arrivati dall’estero); manca l’incrocio con il ritardo, che richiede gli iscritti MIM per età e cittadinanza insieme."
   },
   {
-    "objectID": "sito/temi/scuola_dispersione.html#fonti-da-esplorare",
-    "href": "sito/temi/scuola_dispersione.html#fonti-da-esplorare",
-    "title": "Giovani a rischio: dispersione scolastica e NEET",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nOpenpolis, L’abbandono scolastico, un problema in crescita per alcuni paesi UE (Eurostat)\nOpenpolis, L’abbandono scolastico in Italia, in Europa e nelle città: profilo di chi abbandona (approfondimento 1)\nIPRASE Trentino, Dispersione scolastica e giovani NEET\nSecondo Welfare, A 14 anni davanti al futuro: quanto pesano scuola, famiglia e contesto (già letto)\nIl ruolo della scuola come sussidio al welfare territoriale (tema, senza fonte)"
-  },
-  {
     "objectID": "sito/temi/giovani_mappe.html",
     "href": "sito/temi/giovani_mappe.html",
     "title": "I giovani sul territorio",
@@ -161,13 +154,6 @@
     "text": "Stranieri per quartiere\nI residenti con cittadinanza straniera sono 36.372, il 17,9% dei residenti; tra i minorenni sono 6.506, il 21,9%.\n\n\nSul totale dei residentiTra i minori\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\nNotaOsservazioni\n\n\n\n\n\n\nNB: dati dell’anagrafe comunale al 1° gennaio 2026, solo residenti (non chi vive in città senza residenza, come gli studenti fuori sede); età in anni compiuti. Le mappe dello stesso tipo (giovani, anziani, stranieri) usano la stessa scala di colori, quindi lo stesso colore indica lo stesso valore."
   },
   {
-    "objectID": "sito/temi/geogr_abitare.html#fonti-da-esplorare",
-    "href": "sito/temi/geogr_abitare.html#fonti-da-esplorare",
-    "title": "Geografia dell’abitare: famiglie e case",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nMEF, redditi IRPEF per CAP: verificare per il reddito sotto il livello comunale\ndisabilità per quartiere e domande bando affitto / ERP per quartiere: non nei dati aperti del Comune → richieste n. 5 e 6 (Richieste uffici in _TODO.qmd)\ngià in uso (open data Comune di Parma): immobili ACER 2022, quartieri vigenti, popolazione residente al 1 gennaio 2026, sfondo (strade 2025, torrenti, ferrovie, parchi), tutti via ingestione/09"
-  },
-  {
     "objectID": "sito/temi/educ_ia.html",
     "href": "sito/temi/educ_ia.html",
     "title": "Crescere al tempo dell’IA",
@@ -238,13 +224,6 @@
     "text": "Possibili approfondimenti\n\nCosa succede a Parma/Emilia-Romagna (mancano ancora informazioni locali)\n\nMappare cosa stanno facendo le realtà locali della comunità educante (scuole, famiglie, terzo settore, enti locali e fondazioni) per accompagnare la crescita dei ragazzi immersi in questo contesto?\n\nIA e povertà educativa: vedi indagine Openpolis e Con i bambini"
   },
   {
-    "objectID": "sito/temi/educ_ia.html#fonti-da-esplorare",
-    "href": "sito/temi/educ_ia.html#fonti-da-esplorare",
-    "title": "Crescere al tempo dell’IA",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nISTAT, Relazioni, opinioni e comportamenti dei giovanissimi (2026): da leggere\nOCSE PISA, Students, digital devices and success (2024 su dati 2022; l’ER c’è)"
-  },
-  {
     "objectID": "sito/temi/anziani_mappe.html",
     "href": "sito/temi/anziani_mappe.html",
     "title": "Gli anziani sul territorio",
@@ -294,11 +273,11 @@
     "text": "Anziani non autosufficienti e con disabilità per quartiere \n[Approfondimenti in corso]"
   },
   {
-    "objectID": "sito/temi/anziani_mappe.html#fonti-da-esplorare",
-    "href": "sito/temi/anziani_mappe.html#fonti-da-esplorare",
-    "title": "Gli anziani sul territorio",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nanziani soli per comune: censimento solo famiglie di 1 persona senza età (istat_cens_famiglie), Regione età solo fino al distretto → stima indiretta commentata nella pagina (verificato)\nISTAT censimento, convivenze anagrafiche per comune e tipo (anche case di riposo), senza età: scaricate in istat_cens_famiglie, da mappare\nospedali, case della comunità, centri diurni: fonti con coordinate (open data Ministero della Salute; anagrafe regionale delle strutture socio-sanitarie), altrimenti geocodifica degli indirizzi\nepoca di costruzione degli edifici per sezione di censimento → verifica dell’ipotesi “periferie invecchiate” per quartiere (forse)"
+    "objectID": "sito/blog/index.html",
+    "href": "sito/blog/index.html",
+    "title": "Note e riflessioni a margine",
+    "section": "",
+    "text": "Data\n\n\n\nTitolo\n\n\n\nIn breve\n\n\n\n\n\n\n\n\n10 dicembre 2026\n\n\nThe origin story\n\n\nCos’è datiparma.it, a chi e a cosa serve\n\n\n\n\n\n\nNessun risultato"
   },
   {
     "objectID": "index.html",
@@ -306,6 +285,13 @@
     "title": "Parma analisi di contesto",
     "section": "",
     "text": "Analisi sulla provincia di Parma, in confronto con l’Emilia-Romagna e con l’Italia, per leggere i bisogni del territorio e orientare gli interventi; dati aperti da fonti ufficiali (ISTAT, Ministero dell’Istruzione, Regione Emilia-Romagna, ecc.), sempre citate.\nLe pagine del sito corrispondono a moduli tematici. Ognuna riporta una sintesi, grafici e tabelle con dati scaricabili e piste di lavoro aperte. Dati aggiornati tra settembre e dicembre 2026.\n\n\n\n\n\n\nAlcune pagine sono in costruzione.\n\n\n\n\n\n\nAutore: A cura dell’Osservatorio dei Dati Sociali di Fondazione Cariparma. Codice sorgente e contatti a piè di pagina.\nUtilizzo: testi, grafici e tabelle con licenza CC BY 4.0; i dati di origine restano soggetti alle licenze delle rispettive fonti."
+  },
+  {
+    "objectID": "sito/blog/datiparma-origin-story.html",
+    "href": "sito/blog/datiparma-origin-story.html",
+    "title": "The origin story",
+    "section": "",
+    "text": "Da dove nasce\nQuesto portale nasce da un’esigenza interna alla Fondazione Cariparma: avere ogni anno dati di contesto aggiornati, per la riflessione strategica degli organi di indirizzo e per documenti come il bilancio di missione. Ora sono raccolti e organizzati in un sito web che possa renderli facilmente consultabili e utilizzabili (non solo all’interno).\nCosa vuole essere\nIl sito, ancora in costruzione, è organizzato per temi e guarda a Parma e provincia. Ad oggi ci trovi i trend demografici (passati e futuri) e i bisogni e le fragilità del territorio, che si distribuiscono, spesso, in modo alquanto disomogeneo. A questi si aggiungono approfondimenti “verticali” che potranno cambiare di anno in anno, come quelli su giovani e anziani e (in prospettiva) sulla popolazione immigrata.\n…aperto per scelta\nQuesto lavoro analitico dell’Osservatorio dei dati sociali nasce volutamente aperto nell’intento di favorire la condivisione e la collaborazione, anche all’esterno della Fondazione. I dati di partenza vengono da fonti pubbliche e ufficiali, sempre citate. I contenuti (grafici, mappe, tabelle) sono tutti esportabili e liberamente riutilizzabili (CC BY 4.0) e il codice è consultabile su GitHub.\nProssimi passi\nNel corso del 2027 il sito sarà completato in vista del lancio ufficiale, previsto in autunno. Per allora saranno ultimate alcune pagine e alcuni approfondimenti (in parte già ipotizzati in fondo alle pagine presenti). L’obiettivo, da lì in poi, è garantire un aggiornamento annuale dei dati “fondamentali” e arricchire il sito con uno o due focus tematici all’anno.\nFeedback welcome!\nIntanto è una versione beta, online anche per questo: se un grafico non è chiaro, hai trovato un errore, o pensi che servirebbe aggiungere un dato, scrivi a mimmi@fondazionecrp.it.\nBuona navigazione!"
   },
   {
     "objectID": "sito/temi/anziani.html",
@@ -350,13 +336,6 @@
     "text": "Possibili approfondimenti\n\nPagina su offerta di assistenza: [in costruzione]\n\n\n\nLa fragilità: chi e come la misura e come può indirizzare gli interventi\nLa multimorbilità (più malattie croniche insieme): quanto pesa tra i grandi anziani e come cambia la domanda di cura"
   },
   {
-    "objectID": "sito/temi/anziani.html#fonti-da-esplorare",
-    "href": "sito/temi/anziani.html#fonti-da-esplorare",
-    "title": "Invecchiamento e bisogno di cura",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nISTAT, Disabilità in cifre: GALI per regione ed età (2023, in temp/), “gravi limitazioni” annuale, confronto con EHIS\nISS, profilo Emilia-Romagna / CDCD: utenti in carico, per confronto con la stima (forse)\nISTAT Bes 01SAL021, multicronicità e limitazioni gravi 75+ (già in dati/puliti/istat_bes/, Italia per età e regioni): verificare definizione (“e”/“o”) e rottura di serie 2021\nISTAT censimento, convivenze anagrafiche: residenti in case di riposo per età (provincia) → correzione della stima EHIS, per difetto; scaricata finora solo la tavola per comune (senza età) in istat_cens_famiglie\nDemenze: tassi ISS (Report nazionale 2024) in dati/grezzi/iss_demenze/, Alzheimer Europe solo come confronto (già usata)"
-  },
-  {
     "objectID": "sito/temi/benessere_giovani.html",
     "href": "sito/temi/benessere_giovani.html",
     "title": "Benessere e salute mentale dei ragazzi",
@@ -397,13 +376,6 @@
     "title": "Benessere e salute mentale dei ragazzi",
     "section": "Possibili approfondimenti",
     "text": "Possibili approfondimenti\n\nLa crescita dei presi in carico in neuropsichiatria infantile è dovuta a più bisogno, a più capacità di riconoscerlo o a un diverso modo di registrarlo? Servono i dati per età e per distretto del 2023 e 2024, che i report non riportano più.\nChi sono gli “stranieri” nei servizi: per cittadinanza o per origine? La risposta cambia il confronto con la popolazione residente.\nChe legame c’è tra la presa in carico sanitaria (6-10 anni) e le certificazioni e i disturbi dell’apprendimento riconosciuti a scuola?"
-  },
-  {
-    "objectID": "sito/temi/benessere_giovani.html#fonti-da-esplorare",
-    "href": "sito/temi/benessere_giovani.html#fonti-da-esplorare",
-    "title": "Benessere e salute mentale dei ragazzi",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\nRitiro sociale e hikikomori: le fonti misurano cose diverse (casi noti ai servizi, autodefinizione, assenza di relazioni fuori da scuola); da pensare quale messaggio regge.\n\nRegione ER, Ricerca sul ritiro sociale in adolescenza (2024; rilevazione giugno 2023, dati per distretto): verificare i numeri dei distretti di Parma\nCNR-IFC e Gruppo Abele, hikikomori tra gli studenti di 15-19 anni da ESPAD (2023, solo nazionale)\nCNR-IRPPS, ritirati sociali 14-19 anni nel 2019 e 2022 (Scientific Reports, 2025) via Sky TG24"
   },
   {
     "objectID": "sito/temi/formaz_prof.html",
@@ -511,13 +483,6 @@
     "text": "Possibili approfondimenti\n\nIl mismatch: quali competenze mancano davvero alle imprese di Parma, e quanto il sistema formativo locale può colmarle.\nL’innovazione: se il territorio attrae o perde talenti, e come si colloca su startup, brevetti e ricerca rispetto alle province vicine."
   },
   {
-    "objectID": "sito/temi/giovani_lavoro.html#fonti-da-esplorare",
-    "href": "sito/temi/giovani_lavoro.html#fonti-da-esplorare",
-    "title": "Dalla scuola al lavoro",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\nPonte con il tema lavoro: se il territorio sta perdendo terreno sull’innovazione (startup, brevetti); rete istruzione superiore / università / aziende; mismatch domanda-formazione; chi va all’estero (quanti, come e perché). IeFP e serali stanno in formaz_prof.qmd, con riserva di unificare.\n\nIstituto Giuseppe Toniolo: orientamento dei giovani, formazione professionale e transizione scuola-lavoro\nSecondo Welfare, Ripartenze possibili: NEET e transizioni interrotte tra i giovani adulti (2026)\nExcelsior: difficoltà di reperimento per profilo, Parma; nuove forme con cui si cerca lavoro (anche Osservatori INPS)\nAlmaLaurea/AlmaDiploma o Regione ER: esiti occupazionali per percorso\nRegione ER: iscritti ITS e IeFP\nINPS Osservatori: contratti dei giovani\nISTAT: cancellazioni per l’estero 20-34 anni per provincia\nstartup, brevetti, cervelli in fuga e attrattività (Regione e bandi?); PMI che introducono innovazione (European Commission, 2023); investimenti in R&D (OCSE?)\ngià in casa dal Bes: passaggio all’università, laureati 25-39, formazione continua, NEET per sesso, occupazione giovanile; dal censimento: titolo di studio per età, sesso e comune (modulo pop_titolo_studio)"
-  },
-  {
     "objectID": "sito/temi/scuola.html",
     "href": "sito/temi/scuola.html",
     "title": "La realtà della scuola nella provincia di Parma",
@@ -557,7 +522,7 @@
     "href": "sito/temi/scuola.html#gli-alunni-con-disabilità",
     "title": "La realtà della scuola nella provincia di Parma",
     "section": "Gli alunni con disabilità",
-    "text": "Gli alunni con disabilità\nLa scuola italiana riconosce diverse forme di fragilità e di bisogno educativo speciale. Sotto la “categoria ombrello” di BES (bisogni educativi speciali) non certificati, introdotta dalla direttiva ministeriale del 27 dicembre 2012 e dalla circolare 8/2013, si distinguono:\n\nAlunni con certificazione di disabilità (L. 104/1992), che hanno diritto al sostegno con insegnante di sostegno dedicato e al PEI (piano educativo individualizzato).\nAlunni con DSA (disturbi specifici dell’apprendimento) certificati (L. 170/2010), con diritto a PDP (piano didattico personalizzato) e strumenti compensativi/dispensativi, ma non a un insegnante di sostegno dedicato.\nAlunni con BES non certificati individuato dal consiglio di classe anche senza diagnosi, ovvero con bisogni educativi speciali dovuti a svantaggio socio-economico o linguistico, disturbi evolutivi specifici, ecc. Questi alunni possono ricevere interventi didattici personalizzati.\n\nNell’a.s. 2024/25, gli alunni con DSA e BES non certificati (gruppi 2 e 3) erano il 12% n Emilia Romagna sIil 9% in talia - media tra tutti gli ordini di scuola, statali e paritarie.\n I dati riportati sotto con lo spaccato prociale riguardano, invece, le sole certificazioni ai sensi della L. 104/92 (gruppo 1), e solo le scuole statali.\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\nNotaOsservazioni\n\n\n\n\n\nGli alunni con disabilità certificata crescono mentre la scuola non cresce: nelle statali della provincia sono passati da ~1.500 (a.s. 2016/17) a ~2.150 (a.s. 2024/25), +41%, con gli alunni totali fermi attorno a 54 mila; la quota è salita dal 2,8% al 3,9%. Parma resta sotto la media regionale (4,4%) lungo tutta la serie, con un andamento parallelo alle altre province: la dinamica è regionale e nazionale (ISTAT, tutte le scuole: dal 2,6% del 2014/15 al 4,8% del 2024/25).\nNB: Fonte Ufficio scolastico regionale ER, a.s. 2016/17-2024/25, solo scuole statali (infanzia inclusa); ultimo anno provvisorio (organico di fatto a settembre). Il dato conta solo gli alunni con certificazione ai sensi della L. 104/92 (esclusi DSA e altri BES).\n\n\n\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\nNotaOsservazioni\n\n\n\n\n\nLa concentrazione è nel primo ciclo: a Parma primaria (4,8%) e secondaria di I grado (4,5%) hanno quote più alte di infanzia (3,1%) e secondaria di II grado (3,2%), con lo stesso profilo della regione.\nNB: Grafico: Ufficio scolastico regionale ER, a.s. 2024/25, solo statali. Dati sul sostegno: ISTAT, “L’inclusione scolastica degli alunni con disabilità”, a.s. 2024/25, statali e paritarie; le due fonti non sono confrontabili tra loro."
+    "text": "Gli alunni con disabilità\nLa scuola italiana riconosce diverse forme di fragilità e di bisogno educativo speciale. Sotto la “categoria ombrello” di BES (bisogni educativi speciali) non certificati, introdotta dalla direttiva ministeriale del 27 dicembre 2012 e dalla circolare 8/2013, si distinguono:\n\nAlunni con certificazione di disabilità (L. 104/1992), che hanno diritto al sostegno con insegnante di sostegno dedicato e al PEI (piano educativo individualizzato).\nAlunni con DSA (disturbi specifici dell’apprendimento) certificati (L. 170/2010), con diritto a PDP (piano didattico personalizzato) e strumenti compensativi/dispensativi, ma non a un insegnante di sostegno dedicato.\nAlunni con BES non certificati individuato dal consiglio di classe anche senza diagnosi, ovvero con bisogni educativi speciali dovuti a svantaggio socio-economico o linguistico, disturbi evolutivi specifici, ecc. Questi alunni possono ricevere interventi didattici personalizzati.\n\nNell’a.s. 2024/25, gli alunni con DSA e BES non certificati (gruppi 2 e 3) erano il 12% n Emilia Romagna sIil 9% in talia - media tra tutti gli ordini di scuola, statali e paritarie.\n I dati riportati sotto con lo spaccato provinciale riguardano, invece, le sole certificazioni ai sensi della L. 104/92 (gruppo 1), e solo le scuole statali.\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\nNotaOsservazioni\n\n\n\n\n\nGli alunni con disabilità certificata crescono mentre la scuola non cresce: nelle statali della provincia sono passati da ~1.500 (a.s. 2016/17) a ~2.150 (a.s. 2024/25), +41%, con gli alunni totali fermi attorno a 54 mila; la quota è salita dal 2,8% al 3,9%. Parma resta sotto la media regionale (4,4%) lungo tutta la serie, con un andamento parallelo alle altre province: la dinamica è regionale e nazionale (ISTAT, tutte le scuole: dal 2,6% del 2014/15 al 4,8% del 2024/25).\nNB: Fonte Ufficio scolastico regionale ER, a.s. 2016/17-2024/25, solo scuole statali (infanzia inclusa); ultimo anno provvisorio (organico di fatto a settembre). Il dato conta solo gli alunni con certificazione ai sensi della L. 104/92 (esclusi DSA e altri BES).\n\n\n\n\n\n\n\n\n\n\n\n\n CSV\n Excel\n\n\n\n\n\n\n\n\n\nNotaOsservazioni\n\n\n\n\n\nLa concentrazione è nel primo ciclo: a Parma primaria (4,8%) e secondaria di I grado (4,5%) hanno quote più alte di infanzia (3,1%) e secondaria di II grado (3,2%), con lo stesso profilo della regione.\nNB: Grafico: Ufficio scolastico regionale ER, a.s. 2024/25, solo statali. Dati sul sostegno: ISTAT, “L’inclusione scolastica degli alunni con disabilità”, a.s. 2024/25, statali e paritarie; le due fonti non sono confrontabili tra loro."
   },
   {
     "objectID": "sito/temi/scuola.html#possibili-approfondimenti",
@@ -565,13 +530,6 @@
     "title": "La realtà della scuola nella provincia di Parma",
     "section": "Possibili approfondimenti",
     "text": "Possibili approfondimenti\n\nDifficoltà di apprendimento e paese d’origine: quanto la crescita delle certificazioni riguarda i bambini arrivati dall’estero, dove difficoltà linguistiche e disturbi possono confondersi.\nL’effetto della pandemia: quanto del salto di certificazioni dopo il 2020 è un recupero di diagnosi rimandate e quanto un aumento reale dei bisogni.\nIl sostegno e la riduzione del N. di alunni: come si può rendere più efficace il sostegno, anche in ragione delle classi che diventano meno numerose, ma con crescente % di certificazioni?\n\nLa numerosità delle classi in certi anni chiave per le scelte di orientamento: e.g. inizio superiori."
-  },
-  {
-    "objectID": "sito/temi/scuola.html#fonti-da-esplorare",
-    "href": "sito/temi/scuola.html#fonti-da-esplorare",
-    "title": "La realtà della scuola nella provincia di Parma",
-    "section": "Fonti da esplorare",
-    "text": "Fonti da esplorare\n\nRegione ER, Anagrafe studenti: successo/regolarità per provincia e iscritti all’infanzia → richiesta n. 3 (Richieste uffici in _TODO.qmd)"
   },
   {
     "objectID": "sito/temi/trend_demogr.html",

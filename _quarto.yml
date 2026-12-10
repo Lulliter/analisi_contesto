@@ -99,8 +99,8 @@ website:
         href: "#"
       # - text: "<span class='nav-spenta' title='in preparazione'>Mappe</span>"
       #   href: "#"
-      - text: "<span class='nav-spenta' title='in preparazione'>Approfondimenti</span>"
-        href: "#"
+      - text: "Approfondimenti"   # blog: attivata il 2026-12-10
+        href: sito/blog/index.qmd
       # ⭐Gruppi da attivare quando c'è la prima pagina⭐:
       # - text: "Welfare e fragilita"               # anziani, sanità, fragilità economica
       #   menu:

@@ -380,6 +380,7 @@ Per l'Emilia-Romagna il Report attribuisce la crescita degli iscritti in parte a
 <!-- + La rete: come istituti tecnici, ITS, università e imprese collaborano sul territorio, e con quali risultati per i ragazzi. -->
 <!-- + Chi parte: quanti giovani lasciano Parma per studiare o lavorare altrove, e quanti tornano. -->
 
+::: {.content-hidden}
 ## Fonti da esplorare {.content-hidden}
 
 Ponte con il tema lavoro: se il territorio sta perdendo terreno sull'innovazione (startup, brevetti); rete istruzione superiore / università / aziende; mismatch domanda-formazione; chi va all'estero (quanti, come e perché). IeFP e serali stanno in `formaz_prof.qmd`, con riserva di unificare.
@@ -393,3 +394,4 @@ Ponte con il tema lavoro: se il territorio sta perdendo terreno sull'innovazione
 - ISTAT: cancellazioni per l'estero 20-34 anni per provincia
 - startup, brevetti, cervelli in fuga e attrattività (Regione e bandi?); PMI che introducono innovazione (European Commission, 2023); investimenti in R&D (OCSE?)
 - già in casa dal Bes: passaggio all'università, laureati 25-39, formazione continua, NEET per sesso, occupazione giovanile; dal censimento: titolo di studio per età, sesso e comune (modulo `pop_titolo_studio`)
+:::

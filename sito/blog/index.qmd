@@ -1,0 +1,27 @@
+---
+title: "Note e riflessioni a margine"
+lang: it
+
+# Elenco automatico dei post di questa cartella (ogni nuovo post = un nuovo .qmd qui accanto)
+listing:
+  contents: "*.qmd"
+  sort: "date desc"
+  # type: default   # fino al 2026-12-10: troppo pesante con pochi post
+  type: table
+  categories: false
+  feed: true
+  # fields: [date, title, description, author]   # autore solo dentro il post
+  fields: [date, title, description]
+  field-display-names:
+    date: "Data"
+    title: "Titolo"
+    description: "In breve"
+  sort-ui: false
+  filter-ui: false
+  table-striped: false
+  date-format: "D MMMM YYYY"
+
+format:
+  html:
+    toc: false
+---

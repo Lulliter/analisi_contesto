@@ -226,7 +226,7 @@ plot_titoli_sesso_pr <- ggplot(titoli_sesso_pr_prep,
   facet_wrap(~ anno, ncol = 1) +
   f_theme_sito() +
   labs(
-    title    = paste0("Titolo di studio più alto per sesso, 25-64 anni, provincia di Parma (", ANNO_PRIMO, " e ", ANNO_ULTIMO, ")"),
+    title    = stringr::str_wrap(paste0("Titolo di studio più alto per sesso, 25-64 anni, provincia di Parma (", ANNO_PRIMO, " e ", ANNO_ULTIMO, ")"), 55),
     subtitle = "Indicatore: % su tot. dei residenti di 25-64 anni dello stesso sesso",
     caption  = FONTE, x = "", y = "", fill = ""
   )
@@ -282,7 +282,7 @@ plot_titoli_sesso_100_pr <- ggplot(titoli_sesso_100_pr_prep,
   facet_wrap(~ anno, ncol = 1) +
   f_theme_sito() +
   labs(
-    title    = paste0("Titolo di studio più alto per sesso, 25-64 anni, provincia di Parma (", ANNO_PRIMO, " e ", ANNO_ULTIMO, ")"),
+    title    = stringr::str_wrap(paste0("Titolo di studio più alto per sesso, 25-64 anni, provincia di Parma (", ANNO_PRIMO, " e ", ANNO_ULTIMO, ")"), 55),
     subtitle = "Indicatore: % su tot. dei residenti di 25-64 anni dello stesso sesso",
     caption  = FONTE, x = "", y = "", fill = ""
   )

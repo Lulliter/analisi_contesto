@@ -20,6 +20,7 @@
 
 # ----------------- AI
 CLAUDE.md
+AGENTS.md
 CLAUDE_TODO.md
 claude_outputs/**/*
 .claude/**/*

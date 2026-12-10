@@ -110,6 +110,7 @@ Dati che non stanno negli open data e vanno chiesti agli enti (bozze in `dati/gr
 - [ ] asse y sopra il massimo (`f_scale_y_tacche`, `f_scale_y_sopra`): estendere agli altri grafici di trend del sito
 - [ ] grafico di trend multi-territorio (province ER grigie, Parma / ER / Italia evidenziate) ripetuto in `demo_trend_previs` e `anziani_non_autosuff`: promuovere una funzione in `R/grafici.R`?
 - [ ] Export dati: in `f_bottoni_dati()` smistare per riga, "Fonte…" nel campo Fonte e il resto in Nota (oggi alcune fonti escono come Nota)
+- [ ] Funzioni non qualificate negli `aes()` dei grafici salvati (es. `glue()` nei tooltip di `scuola_disabilita` e `scuola_iscritti`): scrivere `glue::glue`, rigenerare gli rds e aggiungere il controllo in `build.R`
 - [ ] Nomi delle funzioni `f_...`: criterio e lessico comune (rimandato 2026-10-09)
 - [x] **Font del sito**: fatto e sfrutta `assets/fonts/` (non piu googleapi): portare ad altri repos?
 

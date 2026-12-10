@@ -363,7 +363,7 @@ La scuola italiana riconosce diverse forme di fragilità e di bisogno educativo 
 
 Nell'a.s. 2024/25, gli alunni con DSA e BES non certificati (gruppi 2 e 3) erano il 12% n Emilia Romagna sIil 9% in talia - media tra tutti gli ordini di scuola, statali e paritarie.  
 <!-- E il dato cresce molto con l'ordine di scuola: in ER 1% nell'infanzia, 8,8% nella primaria, 17,1% nella secondaria di I grado e 16,9% nella II grado -->
-I dati riportati sotto con lo spaccato prociale riguardano, invece, le sole certificazioni ai sensi della L. 104/92 (gruppo 1), e solo le scuole statali.
+I dati riportati sotto con lo spaccato provinciale riguardano, invece, le sole certificazioni ai sensi della L. 104/92 (gruppo 1), e solo le scuole statali.
 
 
 ```{r}
@@ -441,6 +441,8 @@ _NB: Grafico: Ufficio scolastico regionale ER, a.s. 2024/25, solo statali. Dati 
 4. La numerosità delle classi in certi anni chiave per le scelte di orientamento: e.g. inizio superiori. 
  
 
+::: {.content-hidden}
 ## Fonti da esplorare {.content-hidden}
 
 - Regione ER, [Anagrafe studenti](https://scuola.regione.emilia-romagna.it/anagrafi-regionali): successo/regolarità per provincia e iscritti all'infanzia → richiesta n. 3 (Richieste uffici in `_TODO.qmd`)
+:::

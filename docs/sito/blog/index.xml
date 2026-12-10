@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Parma analisi di contesto</title>
+<link>https://datiparma.it/sito/blog/</link>
+<atom:link href="https://datiparma.it/sito/blog/index.xml" rel="self" type="application/rss+xml"/>
+<description>Dati di contesto socio-economico su Parma e provincia</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Wed, 09 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>The origin story</title>
+  <dc:creator>Luisa M. Mimmi</dc:creator>
+  <link>https://datiparma.it/sito/blog/datiparma-origin-story.html</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><strong>Da dove nasce</strong><br>
+Questo portale nasce da un’esigenza interna alla Fondazione Cariparma: avere ogni anno dati di contesto aggiornati, per la riflessione strategica degli organi di indirizzo e per documenti come il bilancio di missione. Ora sono raccolti e organizzati in un sito web che possa renderli facilmente consultabili e utilizzabili (non solo all’interno).</p>
+<p><strong>Cosa vuole essere</strong><br>
+Il sito, ancora in costruzione, è organizzato per temi e guarda a Parma e provincia. Ad oggi ci trovi i trend demografici (passati e futuri) e i bisogni e le fragilità del territorio, che si distribuiscono, spesso, in modo alquanto disomogeneo. A questi si aggiungono approfondimenti “verticali” che potranno cambiare di anno in anno, come quelli su giovani e anziani e (in prospettiva) sulla popolazione immigrata.</p>
+<p><strong>…aperto per scelta</strong><br>
+Questo lavoro analitico dell’Osservatorio dei dati sociali nasce volutamente aperto nell’intento di favorire la condivisione e la collaborazione, anche all’esterno della Fondazione. I dati di partenza vengono da fonti pubbliche e ufficiali, sempre citate. I contenuti (grafici, mappe, tabelle) sono tutti esportabili e liberamente riutilizzabili (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>) e il codice è consultabile su <a href="https://github.com/Lulliter/analisi_contesto">GitHub</a>.</p>
+<p><strong>Prossimi passi</strong><br>
+Nel corso del 2027 il sito sarà completato in vista del lancio ufficiale, previsto in autunno. Per allora saranno ultimate alcune pagine e alcuni approfondimenti (in parte già ipotizzati in fondo alle pagine presenti). L’obiettivo, da lì in poi, è garantire un aggiornamento annuale dei dati “fondamentali” e arricchire il sito con uno o due focus tematici all’anno.</p>
+<p><strong><em>Feedback welcome!</em></strong><br>
+Intanto è una versione beta, online anche per questo: se un grafico non è chiaro, hai trovato un errore, o pensi che servirebbe aggiungere un dato, scrivi a <a href="mailto:mimmi@fondazionecrp.it">mimmi@fondazionecrp.it</a>.</p>
+<p>Buona navigazione!</p>
+<!-- VERSIONE PRECEDENTE (con titoli), tenuta come riferimento - 2026-12-10
+
+#### Da dove siamo partiti
+
+[nota: il problema / la domanda iniziale ]
+
+Questo portale risponde ad un'esigenza interna alla Fondazione Cariparma: avere ogni anno dati di contesto aggiornati per informare la riflessione strategica degli organi di indirizzo e per supportare la stesura di documenti come il bilancio di missione. L'idea è stata quella di raccogliere e organizzare questi dati in un unico luogo, rendendoli facilmente consultabili e utilizzabili tramite la soluzione di un sito web. 
+
+#### Cosa vuole essere
+
+[nota: il sito oggi: temi, fonti, scelte di metodo ]
+
+Il sito, tuttora in fase di sviluppo, è organizzato in moduli tematici, focalizzati su Parma e provincia, che riflettono le priorità strategiche a cui tende l'attività della Fondazione. Ad oggi, le pagine presenti raccolgono dati su: trend demografici (passati e futuri), bisogni e fragilità così come si manifestano - spesso con distribuzione alquanto disomogenea - sul territorio. Ci sono poi degli approfondimenti "verticali" (che potranno variare di anno in anno), come i giovani, gli anziani, la popolazione immigrata, ecc.  
+
+#### ... aperto per scelta
+Questo prodotto analitico pubblico dell'Osservatorio dei dati sociali nasce volutamente aperto nell'intento di favorire la condivisione e la collaborazione, anche all'esterno della Fondazione. 
+
+I dati di partenza vengono tutti da fonti pubbliche e ufficiali, sempre citate. I contenuti (grafici, mappe, tabelle) sono tutti esportabili e liberamente riutilizzabili ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it)) e il codice è consultabile su [GitHub](https://github.com/Lulliter/analisi_contesto). 
+
+#### Prossimi passi
+
+[nota: prossimi passi, come seguire gli aggiornamenti ]
+Nel corso del 2027, il sito sarà completato e preparato per il lancio ufficiale previsto nell'autunno 2027. Per allora, saranno completate alcune pagine e approfondimenti (alcuni di questi già ipotizzati in fondo a ciascuna pagina presente). L'obiettivo futuro è di garantire un aggiornamento con cadenza annuale dei dati "fondamentali" e arricchire con uno o due focus tematici rilevanti. 
+
+
+#### Feedback welcome!
+
+Il sito in versione beta è online anche per favorire la raccolta di feedback, suggerimenti ed eventuali correzioni. Per qualsiasi cosa, [scrivimi](mailto:mimmi@fondazionecrp.it).
+
+-->
+
+
+
+ ]]></description>
+  <guid>https://datiparma.it/sito/blog/datiparma-origin-story.html</guid>
+  <pubDate>Wed, 09 Dec 2026 23:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
