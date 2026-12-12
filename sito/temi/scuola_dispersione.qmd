@@ -241,7 +241,7 @@ Il ritardo dice chi inciampa nel percorso, il rischio di dispersione implicita c
 
 ::: {.panel-tabset}
 
-## Rischio di dispersione implicita (INVALSI)
+## Rischio nel tempo (INVALSI)
 
 ```{r}
 #| label: plot_disp_trend_sec1_pr_er
@@ -258,6 +258,27 @@ f_bottoni_dati(
   "invalsi_disp_ecc_er_prov",
   dir_disp_ecc,
   rds = "plot_disp_trend_sec1_pr_er"
+)
+```
+:::
+
+## Rischio per provincia (INVALSI)
+
+```{r}
+#| label: plot_disp_prov_sec1_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec1_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_prov_sec1_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_prov_sec1_er"
 )
 ```
 :::
@@ -283,27 +304,6 @@ f_bottoni_dati(
 ```
 :::
 
-## Per provincia (INVALSI)
-
-```{r}
-#| label: plot_disp_prov_sec1_er
-#| output: true
-#| fig-height: 6
-f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec1_er.rds")))
-```
-
-::: {.text-end}
-```{r}
-#| label: dl_plot_disp_prov_sec1_er
-#| output: true
-f_bottoni_dati(
-  "invalsi_disp_ecc_er_prov",
-  dir_disp_ecc,
-  rds = "plot_disp_prov_sec1_er"
-)
-```
-:::
-
 :::
 
 ::: {.callout-note collapse="true"}
@@ -321,7 +321,7 @@ Alla fine delle superiori la stessa misura diventa dispersione implicita: diplom
 
 ::: {.panel-tabset}
 
-## Dispersione implicita (INVALSI)
+## Dispersione nel tempo (INVALSI)
 
 ```{r}
 #| label: plot_disp_trend_sec2_pr_er
@@ -338,6 +338,27 @@ f_bottoni_dati(
   "invalsi_disp_ecc_er_prov",
   dir_disp_ecc,
   rds = "plot_disp_trend_sec2_pr_er"
+)
+```
+:::
+
+## Dispersione per provincia (INVALSI)
+
+```{r}
+#| label: plot_disp_prov_sec2_er
+#| output: true
+#| fig-height: 6
+f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec2_er.rds")))
+```
+
+::: {.text-end}
+```{r}
+#| label: dl_plot_disp_prov_sec2_er
+#| output: true
+f_bottoni_dati(
+  "invalsi_disp_ecc_er_prov",
+  dir_disp_ecc,
+  rds = "plot_disp_prov_sec2_er"
 )
 ```
 :::
@@ -359,27 +380,6 @@ f_bottoni_dati(
   "ritardo_classi_prov_er",
   dir_disp,
   rds = "plot_ritardo_classi_sec2_pr_er"
-)
-```
-:::
-
-## Per provincia (INVALSI)
-
-```{r}
-#| label: plot_disp_prov_sec2_er
-#| output: true
-#| fig-height: 6
-f_girafe(readRDS(file.path(dir_disp_ecc, "plot_disp_prov_sec2_er.rds")))
-```
-
-::: {.text-end}
-```{r}
-#| label: dl_plot_disp_prov_sec2_er
-#| output: true
-f_bottoni_dati(
-  "invalsi_disp_ecc_er_prov",
-  dir_disp_ecc,
-  rds = "plot_disp_prov_sec2_er"
 )
 ```
 :::

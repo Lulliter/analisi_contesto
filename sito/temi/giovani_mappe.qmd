@@ -82,7 +82,7 @@ Numero e quota dicono cose diverse: il numero dice _quanti_ utenti ha un servizi
 + **18-29 anni**: Parma ne ha quasi la metà ed è tra i primi comuni anche in proporzione (13%).
 + **Minori stranieri**: metà a Parma, ma la quota più alta è in pedecollina e in montagna (fino al 30% a Calestano).
 
-Vedi anche: [Anziani › Dove vivono](anziani_mappe.qmd)
+<!-- Vedi anche: [Anziani › Dove vivono](anziani_mappe.qmd) -->
 
 <!-- versione precedente della sintesi (2026-11-09), sostituita dalla versione breve qui sopra:
 Analizzare _dove_ vivono bambini, ragazzi e giovani adulti serve a collocare scuole, servizi educativi, spazi di aggregazione e servizi per l'orientamento e il lavoro vicino a chi li usa. In provincia **i minorenni sono circa 70 mila** (15% dei residenti), di cui circa **14 mila con cittadinanza straniera**. **I giovani di 18-29 anni circa 55 mila** (12%).
@@ -97,11 +97,24 @@ La distribuzione sul territorio cambia a seconda della metrica di lettura: il **
 <!-- + ... -->
 
 
+# Le mappe
+
+Le mappe con numero e quota di minorenni, giovani di 18-29 anni e minori stranieri sono in Geografia dell'abitare:
+
++ per comune: [Popolazione in provincia › Giovani per comune](geogr_prov.qmd#giovani-per-comune)
++ per quartiere di Parma: [Popolazione in città › Giovani per quartiere](geogr_com.qmd#giovani-per-quartiere)
+
+
+<!-- Sezioni "La provincia" e "Il Comune di Parma" spostate in geogr_prov.qmd e geogr_com.qmd il 2026-12-12:
+     qui restano a commento (chunk con eval: false, etichette _spostato) -->
+<!--
 # La provincia
 
 In provincia i minorenni sono circa 70 mila e i giovani di 18-29 anni circa 55 mila (Censimento ISTAT 2024).
 
+-->
 <!-- <totale dei minorenni e dei 18-29 in provincia, numeri tondi in chiaro, + 1-2 frasi, da scrivere> -->
+<!--
  
 ## Giovani per comune
 
@@ -111,14 +124,17 @@ Nei 44 comuni la quota di minorenni va dal 5% a quasi il 18% dei residenti; in n
 
 I servizi per l'infanzia, la scuola e i servizi educativi si rivolgono a loro. Vedi anche: [Scuola e istruzione](scuola.qmd)
 
+-->
 <!-- versione precedente: I minorenni rappresentano il bacino di utenza di servizi per l'infanzia, scuole e servizi educativi. -->
+<!--
 
 :::: {.panel-tabset}
 
 #### Numero
 
 ```{r}
-#| label: mappa_minorenni_pr
+#| eval: false
+#| label: mappa_minorenni_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_minorenni_pr.rds")))
@@ -127,7 +143,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_minorenni_pr.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_quota_minorenni_pr
+#| eval: false
+#| label: mappa_quota_minorenni_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_quota_minorenni_pr.rds")))
@@ -140,7 +157,9 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_quota_minorenni_pr.rds")))
 
 I "minorenni", ovvero le persone di 0-17 anni, sono: `r f_n(pop_prov$minorenni)` (`r f_n(pop_prov$pct_minorenni)`% dei `r f_n(pop_prov$pop_tot)` residenti).
 
+-->
 <!-- <da scrivere> -->
+<!--
 
 _NB: Censimento permanente ISTAT, edizione 2024; un anno indietro rispetto ai dati per quartiere del Comune (1/1/2026)._
 ::::
@@ -149,14 +168,17 @@ _NB: Censimento permanente ISTAT, edizione 2024; un anno indietro rispetto ai da
 
 È l'età della formazione e dell'università, del primo lavoro e della prima casa. Vedi anche: [Lavoro](giovani_lavoro.qmd)
 
+-->
 <!-- versione precedente: I giovani adulti rappresentano invece il bacino di utenza per la formazione e l'università, e la loro presenza è strettamente connessa alla disponibilità di lavoro e abitazione. -->
+<!--
 
 :::: {.panel-tabset}
 
 #### Numero
 
 ```{r}
-#| label: mappa_pop_18_29_pr
+#| eval: false
+#| label: mappa_pop_18_29_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_pop_18_29_pr.rds")))
@@ -165,7 +187,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_pop_18_29_pr.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_quota_18_29_pr
+#| eval: false
+#| label: mappa_quota_18_29_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_quota_18_29_pr.rds")))
@@ -175,7 +198,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_quota_18_29_pr.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_giovani_comuni
+#| eval: false
+#| label: dl_mappe_giovani_comuni_spostato
 #| output: true
 f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_minorenni_pr")
 ```
@@ -192,14 +216,18 @@ _NB: importante ricordare che si contano solo i residenti: chi vive in un comune
 
 ### Minori stranieri
 
-Compresi i nati in Italia, sono i ragazzi che a scuola possono avere bisogno di supporto linguistico e di percorsi di inclusione. Vedi anche: [Alunni con cittadinanza non italiana](scuola.qmd#gli-alunni-con-cittadinanza-non-italiana) <!-- , [Immigrati › Dove vivono](stranieri_mappe.qmd): da riattivare quando la pagina sugli stranieri è promossa -->
+Compresi i nati in Italia, sono i ragazzi che a scuola possono avere bisogno di supporto linguistico e di percorsi di inclusione. Vedi anche: [Alunni con cittadinanza non italiana](scuola.qmd#gli-alunni-con-cittadinanza-non-italiana) 
+-->
+<!-- , [Immigrati › Dove vivono](stranieri_mappe.qmd): da riattivare quando la pagina sugli stranieri è promossa -->
+<!--
 
 :::: {.panel-tabset}
 
 #### Numero
 
 ```{r}
-#| label: mappa_minori_stranieri_pr
+#| eval: false
+#| label: mappa_minori_stranieri_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_minori_stranieri_pr.rds")))
@@ -208,7 +236,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_minori_stranieri_pr.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_quota_stranieri_minori_pr
+#| eval: false
+#| label: mappa_quota_stranieri_minori_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_quota_stranieri_minori_pr.rds")))
@@ -218,7 +247,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_quota_stranieri_minori_pr.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_minori_stranieri_comuni
+#| eval: false
+#| label: dl_mappe_minori_stranieri_comuni_spostato
 #| output: true
 f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_minori_stranieri_pr")
 ```
@@ -229,7 +259,9 @@ f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_minori_stranieri_pr")
 
 Minorenni con cittadinanza straniera (o apolidi): `r f_n(pop_prov$minori_stranieri)` (`r f_n(pop_prov$pct_minori_stranieri)`% dei minorenni).
 
+-->
 <!-- <da scrivere> -->
+<!--
 
 _NB: conta la cittadinanza, non il luogo di nascita: sono compresi i nati in Italia da genitori stranieri, non i ragazzi diventati italiani. Censimento permanente ISTAT, edizione 2024._
 ::::
@@ -239,13 +271,17 @@ _NB: conta la cittadinanza, non il luogo di nascita: sono compresi i nati in Ita
 
 Nel capoluogo vive più di 4 minorenni su 10 della provincia (43%) e quasi la metà dei giovani di 18-29 anni (46%).
 
+-->
 <!-- <1-2 frasi col messaggio principale, da scrivere> -->
+<!--
 
 ## Giovani per quartiere
 
 Nel Comune di Parma i minorenni sono circa 30 mila (15% dei 203 mila residenti) e i giovani di 18-29 anni circa 26 mila (13%) (anagrafe al 1° gennaio 2026).
 
+-->
 <!-- <totale dei minorenni e dei 18-29 nel Comune, numeri tondi in chiaro, + 1-2 frasi, da scrivere> -->
+<!--
 
 ### 0-17 anni
 
@@ -256,7 +292,8 @@ In numero i minorenni si concentrano a Lubiana e Cittadella, che insieme ne cont
 #### Numero
 
 ```{r}
-#| label: mappa_pop_minori
+#| eval: false
+#| label: mappa_pop_minori_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_minori.rds")))
@@ -265,7 +302,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_minori.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_minori_0_17
+#| eval: false
+#| label: mappa_pop_pct_minori_0_17_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_minori_0_17.rds")))
@@ -278,7 +316,9 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_minori_0_17.rds")))
 
 Persone di 0-17 anni: `r f_n(pop_comune$minori)` (`r f_n(pop_comune$pct_minori_0_17)`% dei `r f_n(pop_comune$residenti)` residenti).
 
+-->
 <!-- <da scrivere> -->
+<!--
 
 _NB: dati dell'anagrafe comunale al 1° gennaio 2026, solo residenti; età in anni compiuti._
 ::::
@@ -292,7 +332,8 @@ Al contrario dei minorenni, i giovani adulti pesano di più nei quartieri centra
 #### Numero
 
 ```{r}
-#| label: mappa_pop_giovani_18_29
+#| eval: false
+#| label: mappa_pop_giovani_18_29_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_giovani_18_29.rds")))
@@ -301,7 +342,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_giovani_18_29.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_giovani_18_29
+#| eval: false
+#| label: mappa_pop_pct_giovani_18_29_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_giovani_18_29.rds")))
@@ -311,7 +353,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_giovani_18_29.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_giovani_quartieri
+#| eval: false
+#| label: dl_mappe_giovani_quartieri_spostato
 #| output: true
 f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_minori")
 ```
@@ -322,7 +365,9 @@ f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_minori")
 
 Persone di 18-29 anni: `r f_n(pop_comune$giovani_18_29)` (`r f_n(pop_comune$pct_giovani_18_29)`% dei residenti).
 
+-->
 <!-- <da scrivere> -->
+<!--
 
 _NB: anagrafe comunale al 1° gennaio 2026, solo residenti: non comprende gli studenti fuori sede non residenti._
 ::::
@@ -337,7 +382,8 @@ In Oltretorrente e San Leonardo i minori stranieri sono più di un terzo dei min
 #### Numero
 
 ```{r}
-#| label: mappa_pop_minori_stranieri
+#| eval: false
+#| label: mappa_pop_minori_stranieri_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_minori_stranieri.rds")))
@@ -346,7 +392,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_minori_stranieri.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_stranieri_minori
+#| eval: false
+#| label: mappa_pop_pct_stranieri_minori_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_stranieri_minori.rds")))
@@ -356,7 +403,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_stranieri_minori.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_minori_stranieri_quartieri
+#| eval: false
+#| label: dl_mappe_minori_stranieri_quartieri_spostato
 #| output: true
 f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_minori_stranieri")
 ```
@@ -367,11 +415,15 @@ f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_minori_stranieri")
 
 Minorenni con cittadinanza straniera: `r f_n(pop_comune$minori_stranieri)` (`r f_n(pop_comune$pct_stranieri_minori)`% dei minorenni).
 
+-->
 <!-- <da scrivere> -->
+<!--
 
 _NB: conta la cittadinanza, non il luogo di nascita: sono compresi i nati in Italia da genitori stranieri, non i ragazzi diventati italiani. Anagrafe comunale al 1° gennaio 2026._
 ::::
 
+
+-->
 
 # Possibili approfondimenti
 

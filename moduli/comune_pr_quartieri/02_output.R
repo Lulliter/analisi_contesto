@@ -88,6 +88,18 @@ torrenti_sf <- readRDS(file.path(dir_mod, "torrenti_sf.rds"))
 ferrovie_sf <- readRDS(file.path(dir_mod, "ferrovie_sf.rds"))
 parchi_sf <- readRDS(file.path(dir_mod, "parchi_sf.rds"))
 
+# Confini semplificati per le mappe tematiche -----
+# I confini degli open data sono molto dettagliati e ogni mappa interattiva li
+# riscrive per intero (~0,2 MB l'una). ms_simplify() mantiene i confini condivisi
+# tra quartieri vicini; keep = quota di vertici conservata (da regolare a occhio)
+# (2026-12-12; le mappe ACER restano sui confini originali di quartieri_sf)
+quartieri_disegno_sf <- quartieri_sf |>
+  rmapshaper::ms_simplify(keep = 0.05, keep_shapes = TRUE)
+
+# controllo: numero di vertici prima e dopo
+c(prima = nrow(sf::st_coordinates(quartieri_sf)),
+  dopo  = nrow(sf::st_coordinates(quartieri_disegno_sf)))
+
 # ordine ufficiale dei quartieri (codice ID_QUART del Comune: dal centro, per
 # circoscrizione), lo stesso in tutti i grafici e nelle schede del sito
 ORDINE_QUARTIERI <- quartieri_sf |> st_drop_geometry() |> arrange(id_quart) |> pull(quartiere)
@@ -307,7 +319,9 @@ f_salva_plot(mappa_acer_punti, "mappa_acer_punti", dir_out = dir_mod, width = 9,
 
 # valori del comune (per il sottotitolo) e dei soli quartieri (per le mappe)
 pop_comune <- pop_quartieri |> filter(quartiere == "Comune di Parma")
-bordo_comune_sf <- quartieri_sf |> summarise()
+
+# confini semplificati (2026-12-12); prima: quartieri_sf |> summarise()
+bordo_comune_sf <- quartieri_disegno_sf |> summarise()
 
 # valori dei soli quartieri (per i gradini delle scale)
 pop_soli_quartieri <- pop_quartieri |> filter(quartiere != "Comune di Parma")
@@ -471,7 +485,8 @@ f_mappa_pop <- function(var, titolo, indicatore, legenda, suffisso, gruppo, tono
   colori <- if (tono == "tenue") seq8[1:5] else seq8[2:8]
   palette <- grDevices::colorRampPalette(colori)(length(gradini) - 1)
 
-  mappa_prep <- quartieri_sf |>
+  # confini semplificati (2026-12-12); prima: quartieri_sf
+  mappa_prep <- quartieri_disegno_sf |>
     left_join(pop_quartieri, by = "quartiere") |>
     f_aggiungi_classe(var, lab_gradino, breaks = gradini) |>
     mutate(tooltip = paste0(quartiere, ": ", lab_val(.data[[var]]),
@@ -496,7 +511,7 @@ f_mappa_pop <- function(var, titolo, indicatore, legenda, suffisso, gruppo, tono
 
   mappa +
     # confini dei quartieri in grigio, visibili anche sui toni chiari
-    geom_sf(data = quartieri_sf, fill = NA, color = grey_sc, linewidth = 0.2) +
+    geom_sf(data = quartieri_disegno_sf, fill = NA, color = grey_sc, linewidth = 0.2) +
     # quadratini della legenda con bordo grigio sottile
     guides(fill = guide_legend(override.aes = list(color = grey_md1, linewidth = 0.2))) +
     # legenda dentro il riquadro, nello spazio vuoto a destra della città

@@ -1,6 +1,6 @@
 ---
 # title: "Parma, analisi di contesto"
-subtitle: "Dati per leggere i bisogni del territorio"
+# subtitle: "Dati per leggere i bisogni del territorio"   # dal 2026-12-12 è nel corpo, sotto la banda beta
 lang: it
 engine: knitr
 
@@ -20,6 +20,13 @@ csl: bib/apa_7th.csl
 link-citations: true
 ---
 
+::: {.banda-beta}
+<!-- assets/styles/custom.css: tre righe in fondo per la banda. -->
+[BETA]{.badge} Questo sito è in versione preliminare e alcune pagine sono in costruzione. [Vedi dettagli](sito/blog/datiparma-origin-story.qmd)
+:::
+
+[Dati per leggere i bisogni del territorio]{.subtitle .lead}
+
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-5}
@@ -31,9 +38,11 @@ Analisi sulla provincia di Parma, in confronto con l'Emilia-Romagna e con l'Ital
 
 Le pagine del sito corrispondono a moduli tematici. Ognuna riporta una sintesi, grafici e tabelle con dati scaricabili e piste di lavoro aperte. Dati aggiornati tra settembre e dicembre 2026.
 
+<!-- sostituito dalla banda beta in cima alla pagina (2026-12-12)
 ::: {.callout-warning appearance="simple"}
 Alcune pagine sono in costruzione. 
 :::
+-->
 :::
 
 :::

@@ -91,10 +91,15 @@ website:
             href: sito/temi/anziani_mappe.qmd
       - text: "<span class='nav-spenta' title='in preparazione'>Immigrati</span>"
         href: "#"
-      - text: "Territorio"   # era "Mappe" fino al 2026-11-09
+      - text: "Geografia dell'abitare"   # era "Territorio" fino al 2026-12-12, "Mappe" fino al 2026-11-09
         menu:
-          - text: "Geografia dell'abitare"
-            href: sito/temi/geogr_abitare.qmd
+          - text: "Popolazione in provincia"
+            href: sito/temi/geogr_prov.qmd
+          - text: "Popolazione in città"
+            href: sito/temi/geogr_com.qmd
+          # divisa in geogr_prov + geogr_com il 2026-12-12
+          # - text: "Geografia dell'abitare"
+          #   href: sito/temi/geogr_abitare.qmd
       - text: "<span class='nav-spenta' title='in preparazione'>Assistenza socio-sanitaria</span>"
         href: "#"
       # - text: "<span class='nav-spenta' title='in preparazione'>Mappe</span>"

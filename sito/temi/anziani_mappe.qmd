@@ -78,22 +78,38 @@ Numero e quota dicono cose diverse: il numero dice _quanti_ utenti ha un servizi
 + **Soli**: a Parma città un over 65 su tre vive solo, e tra gli over 80 più di quattro su dieci; le quote più alte sono in Centro e Oltretorrente.
 
 
-Vedi anche: [Giovani › Dove vivono](giovani_mappe.qmd)
+<!-- Vedi anche: [Giovani › Dove vivono](giovani_mappe.qmd) -->
 
+# Le mappe
+
+Le mappe con numero e quota di persone di 65 e di 80 anni e oltre, e di anziani che vivono soli, sono in Geografia dell'abitare:
+
++ per comune: [Popolazione in provincia › Anziani per comune](geogr_prov.qmd#anziani-per-comune)
++ per quartiere di Parma: [Popolazione in città › Anziani per quartiere](geogr_com.qmd#anziani-per-quartiere) e [Anziani che vivono soli](geogr_com.qmd#anziani-che-vivono-soli)
+
+
+<!-- Sezioni "La provincia" e "Il Comune di Parma" spostate in geogr_prov.qmd e geogr_com.qmd il 2026-12-12:
+     qui restano a commento (chunk con eval: false, etichette _spostato), comprese le sezioni ancora da fare -->
+<!--
 # La provincia
 
 In provincia gli over 65 sono circa 108 mila (24% dei residenti) e gli over 80 circa 36 mila (8%) - Censimento ISTAT 2024.
 
+-->
 <!-- versione precedente: Nei 44 comuni di Parma la quota % di anziani è più alta nei piccoli comuni di montagna, mentre la numerosità assoluta evidenzia i bacini ad alta densità di domanda, necessari a definire la capacità operativa delle reti di cura. -->
+<!--
 
 ## Anziani per comune
 
+-->
 <!-- In provincia, **le persone di 65 anni e oltre sono circa 108 mila** (24% dei residenti), di cui **circa 36 mila "grandi anziani"** (8% dei residenti). -->
+<!--
 
 In cinque comuni di montagna gli anziani superano il 40% dei residenti (a Bore quasi la metà); la cintura del capoluogo è tra le aree più giovani della regione. 
  
  
 
+-->
 <!-- nota metodologica tolta il 2026-11-10: definizioni nel NB delle Osservazioni dei 65+, fonti nei NB di ogni sezione
 ::: {.callout-note .metodo collapse=true}
 #### Nota metodologica: le classi d'età e le due fonti
@@ -102,6 +118,7 @@ In coerenza con le soglie dell'ISTAT, "anziani" sono le persone di 65 anni e olt
 Per i comuni della provincia la fonte è il Censimento permanente ISTAT (edizione 2024); per i quartieri del Comune di Parma l'anagrafe comunale al 1° gennaio 2026, che permette anche di contare chi vive in una famiglia anagrafica di una sola persona.
 :::
 -->
+<!--
  
 ### 65 anni e oltre
 
@@ -112,7 +129,8 @@ Tecnicamente, 65 anni è la soglia della riforma per gli anziani, ma la non auto
 #### Numero
 
 ```{r}
-#| label: mappa_pop_65p_pr
+#| eval: false
+#| label: mappa_pop_65p_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_pop_65p_pr.rds")))
@@ -121,7 +139,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_pop_65p_pr.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_quota_65p_pr
+#| eval: false
+#| label: mappa_quota_65p_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_quota_65p_pr.rds")))
@@ -146,7 +165,8 @@ Dopo gli 80 anni non autosufficienza e demenze diventano molto più frequenti.
 #### Numero
 
 ```{r}
-#| label: mappa_pop_80p_pr
+#| eval: false
+#| label: mappa_pop_80p_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_pop_80p_pr.rds")))
@@ -155,7 +175,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_pop_80p_pr.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_quota_80p_pr
+#| eval: false
+#| label: mappa_quota_80p_pr_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_pop, "mappa_quota_80p_pr.rds")))
@@ -165,7 +186,8 @@ f_girafe(readRDS(file.path(dir_pop, "mappa_quota_80p_pr.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_anziani_comuni
+#| eval: false
+#| label: dl_mappe_anziani_comuni_spostato
 #| output: true
 f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_pop_65p_pr")
 ```
@@ -184,6 +206,7 @@ _NB: come sopra, Censimento permanente ISTAT, edizione 2024._
 
 ## Anziani che vivono soli per comune [🟡]{.content-hidden}
 
+-->
 <!-- STIMA DA FARE (non implementata): anziani soli per comune
 Dati osservati: per comune il censimento dà solo le famiglie di 1 persona di tutte le età (`pop_famiglie_comuni`); la Regione dà gli anziani soli per età solo fino al distretto sanitario.
 Stima indiretta (stessa logica "prevalenze × popolazione" dei non autosufficienti):
@@ -193,6 +216,7 @@ Stima indiretta (stessa logica "prevalenze × popolazione" dei non autosufficien
 4. anziani soli stimati = anziani soli attesi (65+, poi 80+) × fattore
 Ipotesi da dichiarare: lo scarto del comune da Parma città è uguale a tutte le età; anni e fonti diversi (censimento 2024, anagrafe 2026).
 Riscontro: somme per distretto confrontate con il dato regionale per distretto. -->
+<!--
 
 
 `[Approfondimenti in corso]`
@@ -219,7 +243,8 @@ La quota di anziani varia poco tra i quartieri, dal 20% al 28%; in numero contan
 #### Numero
 
 ```{r}
-#| label: mappa_pop_anziani_65
+#| eval: false
+#| label: mappa_pop_anziani_65_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_65.rds")))
@@ -228,7 +253,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_65.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_anziani_65
+#| eval: false
+#| label: mappa_pop_pct_anziani_65_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_65.rds")))
@@ -253,7 +279,8 @@ I grandi anziani sono l'8% dei residenti: la graduatoria dei quartieri è la ste
 #### Numero
 
 ```{r}
-#| label: mappa_pop_anziani_80
+#| eval: false
+#| label: mappa_pop_anziani_80_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_80.rds")))
@@ -262,7 +289,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_80.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_anziani_80
+#| eval: false
+#| label: mappa_pop_pct_anziani_80_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_80.rds")))
@@ -272,7 +300,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_80.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_anziani_quartieri
+#| eval: false
+#| label: dl_mappe_anziani_quartieri_spostato
 #| output: true
 f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_anziani_65")
 ```
@@ -287,7 +316,9 @@ _NB: come sopra, anagrafe comunale al 1° gennaio 2026._
 ::::
 
 ## Anziani che vivono soli
+-->
 <!-- versione precedente: Con l'avanzare dell'età però l’autonomia può ridursi (la condizione di fragilità): allora anche la spesa o una visita medica possono richiedere il supporto di qualcuno da fuori casa. Per questo la riforma per gli anziani mette il contrasto alla solitudine tra i suoi cardini, accanto al sostegno dell’autonomia e alla vita al proprio domicilio [@L33del2023Aanziani]. -->
+<!--
 
 Nel capoluogo, gli over 65 in famiglia anagrafica di una sola persona sono `r f_n(pop_comune$anziani_soli)` (`r f_n(pop_comune$pct_anziani_soli)`% dei `r f_n(pop_comune$anziani_in_famiglia)` anziani in famiglia).
 
@@ -300,7 +331,8 @@ Vivere soli è più frequente con l'età e nei quartieri centrali, dove le famig
 #### Numero
 
 ```{r}
-#| label: mappa_pop_anziani_soli
+#| eval: false
+#| label: mappa_pop_anziani_soli_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_soli.rds")))
@@ -309,7 +341,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_soli.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_anziani_soli
+#| eval: false
+#| label: mappa_pop_pct_anziani_soli_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_soli.rds")))
@@ -334,7 +367,8 @@ Gli over 80 che vivono soli sono circa 6.700, più di 4 su 10 di quelli in famig
 #### Numero
 
 ```{r}
-#| label: mappa_pop_anziani_80_soli
+#| eval: false
+#| label: mappa_pop_anziani_80_soli_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_80_soli.rds")))
@@ -343,7 +377,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_anziani_80_soli.rds")))
 #### Quota
 
 ```{r}
-#| label: mappa_pop_pct_anziani_80_soli
+#| eval: false
+#| label: mappa_pop_pct_anziani_80_soli_spostato
 #| output: true
 #| fig-height: 7
 f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_80_soli.rds")))
@@ -353,7 +388,8 @@ f_girafe(readRDS(file.path(dir_mod, "mappa_pop_pct_anziani_80_soli.rds")))
 
 :::: {.text-end}
 ```{r}
-#| label: dl_mappe_anziani_soli
+#| eval: false
+#| label: dl_mappe_anziani_soli_spostato
 #| output: true
 f_bottoni_dati("pop_quartieri", dir_mod, rds = "mappa_pop_anziani_soli")
 ```
@@ -380,12 +416,20 @@ _NB: anagrafe comunale al 1° gennaio 2026; "soli" = in famiglia anagrafica di u
 ***
 
 
+-->
 <!-- # lato offerta di servizi FORSE NO VA QUA MA NELLA PAGINA DEDICATA ? -->
+<!--
+-->
 <!-- # Ospedali, centri diurni e distanze [🟡]{.content-hidden} -->
+<!--
 
 
+-->
 <!-- `[Approfondimenti in corso]` -->
+<!--
 
+
+-->
 
 # Possibili approfondimenti
 

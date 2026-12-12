@@ -184,6 +184,34 @@ div.sidebar-item-container nav[role=doc-toc] ul li a.active {
 /* pagina corrente in negativo, come la voce attiva della tendina (2026-10-09) */
 .nav-gruppo li.active { background-color: #5C2129; color: #fff; font-weight: 600; border-left-color: #5C2129; }
 
+/* Due indici nella colonna di sinistra, evidenza spostata sul sommario (2026-12-12).
+   Queste regole SOVRASCRIVONO i colori delle .nav-gruppo qui sopra (lasciate per poter tornare indietro):
+   - indice di gruppo (pagine sorelle): tutto grigio, pagina corrente solo con riga laterale e grassetto
+   - sommario della pagina: bordeaux, sezione attiva in negativo */
+.nav-gruppo h2 { color: #6c757d; }
+.nav-gruppo li { font-weight: 400; }
+.nav-gruppo li a { color: #6c757d; font-weight: 400; }
+.nav-gruppo li a:hover { color: #343a40; }
+.nav-gruppo li.active {
+  background-color: transparent;
+  color: #343a40;
+  font-weight: 600;
+  border-left: 2px solid #6c757d;
+}
+
+/* Sommario di sinistra (toc-location: left): il selettore e' #quarto-sidebar nav#TOC,
+   le regole "TOC styling" piu' in alto valgono solo per il sommario di destra */
+#quarto-sidebar nav#TOC > h2 { color: #5C2129; font-weight: 600; }
+#quarto-sidebar nav#TOC ul li a { color: #5C2129 !important; }
+#quarto-sidebar nav#TOC ul li a:hover { color: #9f7d35 !important; }
+#quarto-sidebar nav#TOC ul li a.active {
+  display: block;
+  background-color: #5C2129;
+  color: #fff !important;
+  font-weight: 600;
+  border-left-color: #5C2129 !important;
+}
+
 /* Tabset (panel-tabset): solo bordi piu' visibili, colori di testo e sfondo invariati (2026-09-25).
    #adb5bd = gray-500 di Bootstrap; per piu' stacco usare #6c757d (gray-600) */
 .panel-tabset .nav-tabs {
@@ -271,3 +299,9 @@ div.callout-note.metodo .callout-icon::before {
   font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 800;
 }
+
+/* Banda "beta" in cima alla home (index.qmd, 2026-12-12): stesso grigio del footer.
+   La forma dell'etichetta viene da .badge di Bootstrap, qui solo i colori */
+.banda-beta { width: fit-content; background-color: #E5EBEE; padding: .5rem 1rem; margin-bottom: 1.5rem; font-size: .9rem; }
+.banda-beta p { margin: 0; }
+.banda-beta .badge { background-color: #5C2129; margin-right: .25rem; }

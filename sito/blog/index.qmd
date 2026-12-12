@@ -11,11 +11,11 @@ listing:
   categories: false
   feed: true
   # fields: [date, title, description, author]   # autore solo dentro il post
-  fields: [date, title, description]
+  fields: [date, title]
   field-display-names:
     date: "Data"
     title: "Titolo"
-    description: "In breve"
+    # description: "In breve"
   sort-ui: false
   filter-ui: false
   table-striped: false

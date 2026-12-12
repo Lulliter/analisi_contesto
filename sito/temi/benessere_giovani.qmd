@@ -55,6 +55,7 @@ source(here::here("R", "grafici.R"))  # f_girafe: girafe standard (tooltip + hov
 dir_ben <- here::here("moduli", "giovani_benessere", "output")
 dir_ict <- here::here("moduli", "giovani_ict_social", "output")
 dir_npia <- here::here("moduli", "npia_utenti", "output")
+dir_hik <- here::here("moduli", "giovani_hikiko", "output")
 ```
 
 
@@ -458,18 +459,87 @@ Il 2021 è il minimo a tutte le età, non solo tra i giovani; nel 2025 tutti son
 _NB: Quota per fascie d'età che si dichiarano "molto soddisfatti" delle relazioni con gli amici. Stima campionaria, dato nazionale. Altri indicatori del Bes (soddisfazione per la propria vita, giudizio sulle prospettive future) mostrano la stessa buca nel 2021 ma un trend di fondo in miglioramento: il quadro non è a senso unico._
 :::
 
+## Il ritiro sociale ("hikikomori")
+
+Un fenomeno che sta richiamando molta attenzione è quello di giovani, e giovanissimi, che si chiudono in casa e interrompono le relazioni con i coetanei, a volte anche con la scuola e la famiglia. Non ci sono molti dati verificati e locali sul fenomeno, che sta però catalizzando grande attenzione e spazi di dialogo e confronto tra famiglie, scuole e istituzioni [@AffrontareRitiroSociale].
+
+### Di cosa si tratta
+
+<!-- BOZZA. Fonti: hikikomoriitalia.it (definizione, criteri giapponesi 2013); report RER pp. 8 e 35 -->
+Il termine giapponese _hikikomori_ ("stare in disparte") indica chi si ritira dalla vita sociale per mesi o anni, chiuso in casa e senza contatti diretti con l'esterno.<!-- In Giappone, dove il fenomeno è studiato da più tempo, il governo usa quattro criteri: nessuna attività di studio o di lavoro, nessuna relazione di amicizia, isolamento da almeno sei mesi, nessun disturbo psichiatrico che lo spieghi. -->  
+In Italia non c'è una definizione condivisa e univoca, anzi si tratta di un fenomeno che si manifesta in gradi e forme diverse. La 1a rilevazione condotta dalla Regione nel [@RER_RitiroSociale24], riporta i ragazzi che i servizi hanno segnalato come _"a rischio di ritiro o in ritiro"_ sulla base di questi segnali: 
+
++ evitano le attività con i coetanei, a scuola e fuori, soprattutto quelle che li espongono allo sguardo degli altri (sport, interrogazioni);
++ fanno assenze frequenti e apparentemente "strategiche", con motivazioni vaghe o piccoli disturbi fisici;
++ mantengono rapporti solo con uno o due compagni, che si diradano nel tempo, e non partecipano agli incontri della classe fuori dalla scuola.
+
+
+<!-- possibile nesso con il lockdown. Materiale:-->
+Pur non essendo una tesi dimostrata, molti osservatori collegano la diffusione del ritiro sociale alla pandemia e al lockdown, che hanno ridotto le occasioni di incontro e di socializzazione. Anche gli altri dati di questa pagina mostrano che l'ipotesi è plausibile.   
+
+
+<!-- In Giappone, dove il fenomeno è studiato da più tempo, l'ultima indagine nazionale (2022) stima circa 1,5 milioni di hikikomori, con un'età media sopra i quarant'anni: il ritiro comincia in adolescenza ma può durare tutta la vita. -->
+
+<!-- Molti collegano la diffusione del ritiro alla pandemia. È un'ipotesi plausibile ma non dimostrata: mancano dati confrontabili prima e dopo il 2020. Gli indizi però vanno nella stessa direzione. La Regione ha avviato il suo programma contro la povertà educativa e il ritiro sociale proprio nel 2020, per far fronte agli effetti della pandemia, e lega "anche, ma non solo" all'emergenza la crescita dell'ansia, il disturbo più frequente tra i ragazzi segnalati [@RER_RitiroSociale24]. L'indagine dell'Istituto Superiore di Sanità è nata per studiare i comportamenti degli studenti anche alla luce della pandemia [@ISS_genZ2023]. E i dati nazionali di questa pagina mostrano un benessere psicologico dei 14-19enni, soprattutto delle ragazze, calato nel lockdown e non tornato ai livelli di prima. Per l'associazione [Hikikomori Italia](https://www.hikikomoriitalia.it/2023/04/studi-hikikomori-giappone-italia.html) la pandemia ha fatto da acceleratore, non da causa unica. -->
+
+### Quanti sono, secondo le stime
+
+<!-- BOZZA. Traccia: sito di Hikikomori Italia (chi sono + https://www.hikikomoriitalia.it/2023/04/studi-hikikomori-giappone-italia.html, non ancora in Zotero); numeri controllati sui pdf CNR (ESPAD 2021, pp. 19-20; valori assoluti dalla scheda sintetica) e ISS (Rapporti ISTISAN 23/25, pp. 61-62) -->
+In Italia non ci sono studi sull'intera popolazione. L'associazione Hikikomori Italia, che supporta le famiglie colpite dal problema, stima tra 50 e 70 mila casi, ma ipotizza che possano essere anche 100-200 mila, anche in considerazione del fatto che in molti casi il ritiro sociale rimanga un fenomeno nascosto [@ChiSonoHikikomori].
+
+Studi recente si appoggiano soprattutto su due indagini nelle scuole, con definizioni diverse:
+
+- secondo il CNR, nel 2021 l'1,7% degli studenti di 15-19 anni era rimasto chiuso in casa per più di sei mesi (circa 44 mila ragazzi) e un altro 2,6% da tre a sei mesi [@CNR_Hikikomori2023];
+- secondo l'Istituto Superiore di Sanità, nel 2022-23 mostrava una tendenza al ritiro l'1,6% degli studenti di 11-17 anni (circa 66 mila), più spesso tra le ragazze e con un picco a 13 anni [@ISS_genZ2023].
+
+Entrambe contano solo chi va ancora a scuola: per questo l'associazione parla piuttosto di "pre-hikikomori", e i casi più gravi, che la scuola l'hanno già lasciata, restano fuori.
+
+<!-- bozza precedente (2026-12-11), superata:
+Le stime disponibili per l'Italia vengono da indagini sugli studenti: circa 50 mila ragazzi di 15-19 anni secondo il CNR, circa 65 mila di 11-17 anni secondo l'Istituto Superiore di Sanità. Contano quindi chi va ancora a scuola, e chi le discute parla piuttosto di "pre-hikikomori". L'associazione Hikikomori Italia, che raccoglie e commenta gli studi, stima tra 50 e 70 mila casi e ipotizza che possano essere 100-200 mila, in attesa di studi sull'intera popolazione [@ChiSonoHikikomori]. In Giappone l'ultima indagine nazionale (2022) ne stima circa 1,5 milioni, con un'età media sopra i quarant'anni: il ritiro comincia in adolescenza ma può durare tutta la vita.
+-->
+<!-- da verificare prima di usarlo: 50-65 mila su circa 3 milioni di 15-19enni in Italia (popolazione da controllare su ISTAT) sarebbero circa 2 su 100, contro 2 su 1.000 noti ai servizi in Emilia-Romagna: un ordine di grandezza di differenza, ma le definizioni non sono le stesse -->
+
+### I casi registrati in regione e provincia
+
+<!-- BOZZA -->
+A metà 2023 i servizi della provincia seguivano 81 ragazzi in ritiro sociale, circa 2 ogni 1.000 residenti di 11-19 anni, come nel resto della regione. Sono i casi "in superficie": quelli che sono già arrivati a un servizio.
+
+```{r}
+#| label: tab_ritiro_distretti
+#| output: true
+readRDS(file.path(dir_hik, "tab_ritiro_distretti_ft.rds"))
+```
+
+```{r}
+#| label: dl_tab_ritiro_distretti
+#| output: true
+f_bottoni_dati("tab_ritiro_distretti_ft", dir_hik)
+```
+
+ 
+
+::: {.callout-note collapse="true"}
+#### Osservazioni
+
+Il report della regione [@RER_RitiroSociale24], che \*non\* rappresenta una rilevazione esaustiva, offre alcune piste interpretative a partire dai 762 casi osservati in questa 1a rilevazione regionale:
+
+- **maschi e femmine**: sembrano equamente distribuiti, anche se il ritiro è normalmente ritenuto soprattutto maschile<!-- → nesso con benessere delle 14-19enni e uso problematico dei social delle ragazze (sezioni sopra) -->
+- **età**: c'è un picco maggiore del fenomeno nella fascia 15-16 anni (38,3%), ma con un inizio
+significativo a partire dai 12 anni, e sembra critico il passaggio tra terza media e prima superiore (p. 14) <!-- → cfr. Dispersione e NEET -->
+- **scuola**: 44% non frequenta più (334 di cui 243 in età di obbligo); il che è coerente con il presentarsi graduale del ritiro (prima dagli amici, poi dalla scuola, poi dalla famiglia)
+<!-- solo metà sempre promossa (pp. 15-18); negli enti di formazione professionale 55% non frequenta e 77% almeno una bocciatura (pp. 24-25) → cfr. Formazione professionale -->
+- **digitale**: un pervasivo utilizzo del digitale ma differenziato tra maschi (+ videogiochi) e femmine. Ma questo non è visto necessariamente come causa, anzi è ipotizzato come strada per mantenere o riattivare le relazioni  
+<!-- - **diagnosi**: ansia 33,5%, depressione 16%, per circa un terzo nessuna diagnosi indicata (pp. 21-22); la neuropsichiatria infantile è il servizio che segnala di più, 32% (p. 12) → nesso con la sezione sulla neuropsichiatria infantile -->
+
+
+_NB: situazioni note al 15 giugno 2023 a neuropsichiatria infantile, servizi sociali, centri per le famiglie, servizi educativi e spazi giovani, con i doppioni tolti dai referenti dei distretti. Non è un campione e non stima il fenomeno. Gli enti di formazione professionale hanno segnalato altri 74 casi in regione, non ripartiti per distretto e non compresi nella tabella._
+:::
+
+
+
 ## Possibili approfondimenti
 
 - La crescita dei presi in carico in neuropsichiatria infantile è dovuta a più bisogno, a più capacità di riconoscerlo o a un diverso modo di registrarlo? Servono i dati per età e per distretto del 2023 e 2024, che i report non riportano più.
 - Chi sono gli "stranieri" nei servizi: per cittadinanza o per origine? La risposta cambia il confronto con la popolazione residente.
 - Che legame c'è tra la presa in carico sanitaria (6-10 anni) e le certificazioni e i disturbi dell'apprendimento riconosciuti a scuola?
-
-::: {.content-hidden}
-## Fonti da esplorare {.content-hidden}
-
-Ritiro sociale e hikikomori: le fonti misurano cose diverse (casi noti ai servizi, autodefinizione, assenza di relazioni fuori da scuola); da pensare quale messaggio regge.
-
-- Regione ER, [Ricerca sul ritiro sociale in adolescenza](https://sociale.regione.emilia-romagna.it/novita/prodotti-editoriali/2024/il-ritiro-sociale-in-adolescenza/@@download/publicationFile/Ricerca%20sul%20ritiro%20sociale%202024.pdf) (2024; rilevazione giugno 2023, dati per distretto): verificare i numeri dei distretti di Parma
-- CNR-IFC e Gruppo Abele, [hikikomori tra gli studenti di 15-19 anni da ESPAD](https://www.gruppoabele.org/documenti/schede/02_02_cnr_ifc_abele_ns_report_hikikomori.pdf) (2023, solo nazionale)
-- CNR-IRPPS, ritirati sociali 14-19 anni nel 2019 e 2022 (Scientific Reports, 2025) [via Sky TG24](https://tg24.sky.it/salute-e-benessere/2025/01/28/hikikomori-fattori-scatenanti-adolescenti-studio)
-:::
+ 

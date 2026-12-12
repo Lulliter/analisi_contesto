@@ -1,0 +1,418 @@
+---
+title: "Popolazione in provincia"
+# categories: [P1 Disuguaglianze, P3 Trasformazioni del territorio, LA2 Territorio]
+description: "Popolazione residente per comune della provincia di Parma: giovani, anziani, stranieri e famiglie (Censimento ISTAT 2024)"
+lang: it
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-location: left
+
+execute:
+  eval: true
+  echo: false
+  warning: false
+  error: false
+  output: false
+
+# --- Bibliografia (unica per il sito, esportata da Zotero): si cita con [@chiave]
+bibliography: ../../bib/CRP_analisi_contesto.bib
+csl: ../../bib/apa_7th.csl
+link-citations: true
+---
+
+```{r}
+#| label: anteprima
+#| eval: false
+# Anteprima: renderizza e apre nel browser (lancia a mano, ignorato nel render)
+pagina <- "geogr_prov"   # nome pagina, senza estensione
+quarto::quarto_render(here::here("sito", "temi", paste0(pagina, ".qmd")))
+browseURL(here::here("docs", "sito", "temi", paste0(pagina, ".html")))
+```
+
+<!-- Pagina nata il 2026-12-12 dalla divisione di geogr_abitare.qmd in due (geogr_prov + geogr_com),
+     menu "Geografia dell'abitare". Qui la provincia, per comune:
+     - Giovani per comune: blocchi ripresi da giovani_mappe.qmd
+     - Anziani per comune: blocchi ripresi da anziani_mappe.qmd
+     - Stranieri e Famiglie per comune: da geogr_abitare.qmd (sezione "La provincia")
+     I titoli dei blocchi ripresi sono alzati di un livello. Le pagine tematiche rimandano qui.
+     Moduli: pop_mappe_tematiche, pop_famiglie_comuni. -->
+
+```{r}
+#| label: setup
+library(here)
+library(dplyr)
+library(ggplot2)
+library(ggiraph)
+library(ggtext)       # registra element_textbox usato nei temi dei plot
+library(sf)
+library(downloadthis) # bottoni di scarico dati
+library(flextable)    # tabella delle % delle famiglie, riletta da rds
+source(here::here("R", "sito.R"))     # bottoni CSV + Excel (f_scarica_dati, f_bottoni_dati)
+source(here::here("R", "grafici.R"))  # f_girafe: girafe standard (tooltip + hover bordeaux)
+dir_pop <- here::here("moduli", "pop_mappe_tematiche", "output")   # mappe per comune
+dir_fam <- here::here("moduli", "pop_famiglie_comuni", "output")   # famiglie per comune
+
+f_n <- function(x) format(x, big.mark = ".", decimal.mark = ",")
+
+# totali della provincia (somma dei 44 comuni) per le frasi delle sezioni (si aggiornano con i dati)
+pop_prov <- readRDS(file.path(dir_pop, "pop_mappe_sf.rds")) |>
+  sf::st_drop_geometry() |>
+  filter(COD_PROV %in% c("34", 34)) |>
+  summarise(n_comuni = n(), pop_tot = sum(pop_tot), minorenni = sum(minorenni), pop_18_29 = sum(pop_18_29),
+            minori_stranieri = sum(minori_stranieri), pop_65p = sum(pop_65p), pop_80p = sum(pop_80p),
+            pop_stranieri = sum(pop_stranieri)) |>
+  mutate(across(c(minorenni, pop_18_29, pop_65p, pop_80p, pop_stranieri),
+                function(x) round(100 * x / pop_tot, 1), .names = "pct_{.col}"),
+         # minori stranieri: % sui minorenni, non sul totale dei residenti
+         pct_minori_stranieri = round(100 * minori_stranieri / minorenni, 1))
+```
+
+
+# In sintesi
+
+<!-- punti ripresi dalla sintesi di geogr_abitare.qmd (parte provincia): da rivedere -->
+
++ Giovani e anziani vivono in posti diversi della provincia. La cintura del capoluogo e la pedecollina sono tra le zone più giovani dell'Emilia-Romagna. In diversi comuni di montagna invece chi ha 65 anni e oltre è più del 40% dei residenti (Bore 47%).
+
++ I residenti stranieri sono il 14,8% in provincia (12,7% in regione) con forte presenza nella pedecollina della filiera alimentare (Calestano e Langhirano, circa 21%).
+
+La provincia conta `r f_n(pop_prov$n_comuni)` comuni e `r f_n(pop_prov$pop_tot)` residenti (Censimento 2024). 
+
+<!-- Vedi anche: [Popolazione in città](geogr_com.qmd), con gli stessi temi per quartiere del Comune di Parma. -->
+
+
+# Giovani per comune
+
+Nei 44 comuni la quota di minorenni va dal 5% a quasi il 18% dei residenti; in numero pesano soprattutto il capoluogo e i centri maggiori (Fidenza, Salsomaggiore, Collecchio, Noceto).
+
+## 0-17 anni
+
+I servizi per l'infanzia, la scuola e i servizi educativi si rivolgono a loro. Vedi anche: [Scuola e istruzione](scuola.qmd)
+
+<!-- versione precedente: I minorenni rappresentano il bacino di utenza di servizi per l'infanzia, scuole e servizi educativi. -->
+
+:::: {.panel-tabset}
+
+### Numero
+
+```{r}
+#| label: mappa_minorenni_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_minorenni_pr.rds")))
+```
+
+### Quota
+
+```{r}
+#| label: mappa_quota_minorenni_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_minorenni_pr.rds")))
+```
+
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+I "minorenni", ovvero le persone di 0-17 anni, sono: `r f_n(pop_prov$minorenni)` (`r f_n(pop_prov$pct_minorenni)`% dei `r f_n(pop_prov$pop_tot)` residenti).
+
+<!-- <da scrivere> -->
+
+_NB: Censimento permanente ISTAT, edizione 2024; un anno indietro rispetto ai dati per quartiere del Comune (1/1/2026)._
+::::
+
+## 18-29 anni
+
+È l'età della formazione e dell'università, del primo lavoro e della prima casa. Vedi anche: [Lavoro](giovani_lavoro.qmd)
+
+<!-- versione precedente: I giovani adulti rappresentano invece il bacino di utenza per la formazione e l'università, e la loro presenza è strettamente connessa alla disponibilità di lavoro e abitazione. -->
+
+:::: {.panel-tabset}
+
+### Numero
+
+```{r}
+#| label: mappa_pop_18_29_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_pop_18_29_pr.rds")))
+```
+
+### Quota
+
+```{r}
+#| label: mappa_quota_18_29_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_18_29_pr.rds")))
+```
+
+::::
+
+:::: {.text-end}
+```{r}
+#| label: dl_mappe_giovani_comuni
+#| output: true
+f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_minorenni_pr")
+```
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+I "giovani adulti", ovvero le persone di 18-29 sono `r f_n(pop_prov$pop_18_29)` (`r f_n(pop_prov$pct_pop_18_29)`% dei residenti) - dati dal censimento permanente ISTAT, edizione 2024.
+
+_NB: importante ricordare che si contano solo i residenti: chi vive in un comune senza esserci residente (per esempio gli studenti fuori sede) non compare._
+::::
+
+
+## Minori stranieri
+
+Compresi i nati in Italia, sono i ragazzi che a scuola possono avere bisogno di supporto linguistico e di percorsi di inclusione. Vedi anche: [Alunni con cittadinanza non italiana](scuola.qmd#gli-alunni-con-cittadinanza-non-italiana) <!-- , [Immigrati › Dove vivono](stranieri_mappe.qmd): da riattivare quando la pagina sugli stranieri è promossa -->
+
+:::: {.panel-tabset}
+
+### Numero
+
+```{r}
+#| label: mappa_minori_stranieri_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_minori_stranieri_pr.rds")))
+```
+
+### Quota
+
+```{r}
+#| label: mappa_quota_stranieri_minori_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_stranieri_minori_pr.rds")))
+```
+
+::::
+
+:::: {.text-end}
+```{r}
+#| label: dl_mappe_minori_stranieri_comuni
+#| output: true
+f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_minori_stranieri_pr")
+```
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+Minorenni con cittadinanza straniera (o apolidi): `r f_n(pop_prov$minori_stranieri)` (`r f_n(pop_prov$pct_minori_stranieri)`% dei minorenni).
+
+<!-- <da scrivere> -->
+
+_NB: conta la cittadinanza, non il luogo di nascita: sono compresi i nati in Italia da genitori stranieri, non i ragazzi diventati italiani. Censimento permanente ISTAT, edizione 2024._
+::::
+
+
+# Anziani per comune
+
+<!-- In provincia, **le persone di 65 anni e oltre sono circa 108 mila** (24% dei residenti), di cui **circa 36 mila "grandi anziani"** (8% dei residenti). -->
+
+In cinque comuni di montagna gli anziani superano il 40% dei residenti (a Bore quasi la metà); la cintura del capoluogo è tra le aree più giovani della regione. 
+ 
+ 
+
+<!-- nota metodologica tolta il 2026-11-10: definizioni nel NB delle Osservazioni dei 65+, fonti nei NB di ogni sezione
+::: {.callout-note .metodo collapse=true}
+### Nota metodologica: le classi d'età e le due fonti
+In coerenza con le soglie dell'ISTAT, "anziani" sono le persone di 65 anni e oltre e "grandi anziani" quelle di 80 e oltre. 
+
+Per i comuni della provincia la fonte è il Censimento permanente ISTAT (edizione 2024); per i quartieri del Comune di Parma l'anagrafe comunale al 1° gennaio 2026, che permette anche di contare chi vive in una famiglia anagrafica di una sola persona.
+:::
+-->
+ 
+## 65 anni e oltre
+
+Tecnicamente, 65 anni è la soglia della riforma per gli anziani, ma la non autosufficienza riguarda soprattutto chi ha superato gli 80 anni. Vedi anche: [Bisogno di cura](anziani.qmd)
+
+:::: {.panel-tabset}
+
+### Numero
+
+```{r}
+#| label: mappa_pop_65p_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_pop_65p_pr.rds")))
+```
+
+### Quota
+
+```{r}
+#| label: mappa_quota_65p_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_65p_pr.rds")))
+```
+
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+Persone di 65 anni e oltre: `r f_n(pop_prov$pop_65p)` (`r f_n(pop_prov$pct_pop_65p)`% dei `r f_n(pop_prov$pop_tot)` residenti). La quota in provincia (23,6%) è sotto quella regionale (24,9%), ma 14 comuni, 12 di montagna più Pellegrino Parmense e Terenzo in collina, stanno nel quinto più vecchio dell'ER (Bore 47%, Monchio 44%, Tornolo 42%, Palanzano 41%) e 12 nel quinto più giovane: la cintura del capoluogo e la pedecollina (Torrile 18,3%, Colorno, Langhirano, Lesignano, Sala Baganza).
+
+_NB: "Anziani" = 65 anni e oltre, "grandi anziani" = 80 e oltre, come nelle statistiche ISTAT: la soglia dei 65 anni è una convenzione (indici di vecchiaia e di dipendenza), non una definizione di anzianità. Censimento permanente ISTAT, edizione 2024; un anno indietro rispetto ai dati per quartiere del Comune (1/1/2026)._
+::::
+
+## 80 anni e oltre
+
+Dopo gli 80 anni non autosufficienza e demenze diventano molto più frequenti.
+
+:::: {.panel-tabset}
+
+### Numero
+
+```{r}
+#| label: mappa_pop_80p_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_pop_80p_pr.rds")))
+```
+
+### Quota
+
+```{r}
+#| label: mappa_quota_80p_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_80p_pr.rds")))
+```
+
+::::
+
+:::: {.text-end}
+```{r}
+#| label: dl_mappe_anziani_comuni
+#| output: true
+f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_pop_65p_pr")
+```
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+Persone di 80 anni e oltre: `r f_n(pop_prov$pop_80p)` (`r f_n(pop_prov$pct_pop_80p)`% dei residenti, 8,3% in regione). Il disegno è lo stesso dei 65 e oltre, ma più marcato: 16 comuni, 13 di montagna più tre di collina (Neviano degli Arduini, Pellegrino Parmense, Terenzo), stanno nel quinto più vecchio dell'ER (Bore 21%, Valmozzola, Tornolo e Bardi 15%) e 8 nel quinto più giovane, tra cintura e pedecollina (Torrile 5%, Lesignano, Fontevivo, Langhirano, Colorno).
+
+In numero il quadro si rovescia: il capoluogo da solo raccoglie il 43% degli over 80 della provincia (circa 15.600), seguito a distanza da Fidenza (2.300) e Salsomaggiore (1.800); i comuni di montagna, con le quote più alte, pesano poco in numero.
+
+_NB: come sopra, Censimento permanente ISTAT, edizione 2024._
+::::
+
+
+# Stranieri per comune
+
+I residenti con cittadinanza straniera (o apolidi) sono `r f_n(pop_prov$pop_stranieri)`, il `r f_n(pop_prov$pct_pop_stranieri)`% dei residenti: sopra la media regionale, e non solo in città, perché in testa c'è la pedecollina della filiera alimentare.
+
+```{r}
+#| label: mappa_quota_stranieri_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_pop, "mappa_quota_stranieri_pr.rds")))
+```
+
+:::: {.text-end}
+```{r}
+#| label: dl_mappa_quota_stranieri
+#| output: true
+f_bottoni_dati("pop_mappe_comuni", dir_pop, rds = "mappa_quota_stranieri_pr")
+```
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+
+Il 14,8% dei residenti ha cittadinanza straniera (ER 12,7%); 12 comuni su 44 stanno nel quinto più alto dell'ER, e in testa non c'è Parma (17,1%) ma la pedecollina della filiera alimentare (Calestano 20,7%, Langhirano 20,6%, Fornovo e Salsomaggiore 16,6%). In fondo l'Appennino interno, con il 3-4% (Albareto, Monchio, Corniglio, Tornolo).
+
+_NB: Censimento permanente ISTAT, edizione 2024; un anno indietro rispetto ai dati per quartiere del Comune (1/1/2026). Classi a gradini fissi, uguali in tutta la regione; "quinto più alto/basso" = quintili dei 330 comuni ER._
+::::
+
+# Famiglie per comune
+
+Con famiglia "anagrafica", si identificano persone che vivono insieme legate da matrimonio, parentela, affinità, adozione, tutela o vincoli affettivi; anche una persona sola viene conteggiata come una famiglia.  
+
+In provincia le famiglie sonno 211 mila, con 2,1 componenti in media. Queste risiedono soprattutto a Parma, che ha quasi la metà di chi vive solo in provincia; in proporzione chi vive solo pesa di più nei comuni di montagna, dove le famiglie hanno in media meno di 2 componenti.
+
+:::: {.panel-tabset}
+
+## Famiglie anagrafiche
+
+```{r}
+#| label: mappa_famiglie_pr
+#| output: true
+#| fig-height: 7
+f_girafe(readRDS(file.path(dir_fam, "mappa_famiglie_pr.rds")))
+```
+
+## Famiglie numerose
+
+```{r}
+#| label: mappa_famiglie_numerose_pr
+#| output: true
+#| fig-height: 7
+# fino al 2026-11-09 la mappa della %: ora le quote sono nella tabella sotto il tabset
+f_girafe(readRDS(file.path(dir_fam, "mappa_famiglie_numerose_pr.rds")))
+```
+
+## Famiglie di una sola persona
+
+```{r}
+#| label: mappa_famiglie_1_pr
+#| output: true
+#| fig-height: 7
+# fino al 2026-11-09 la mappa della %: ora le quote sono nella tabella sotto il tabset
+f_girafe(readRDS(file.path(dir_fam, "mappa_famiglie_1_pr.rds")))
+```
+
+::::
+
+:::: {.text-end}
+```{r}
+#| label: dl_mappe_famiglie_comuni
+#| output: true
+f_bottoni_dati("famiglie_comuni", dir_fam, rds = "mappa_famiglie_pr")
+```
+::::
+
+Le stesse famiglie in percentuale, comune per comune:
+
+```{r}
+#| label: tab_famiglie_comuni
+#| output: true
+readRDS(file.path(dir_fam, "famiglie_comuni_ft.rds"))
+```
+
+:::: {.text-end}
+```{r}
+#| label: dl_tab_famiglie_comuni
+#| output: true
+f_bottoni_dati("famiglie_comuni_ft", dir_fam)
+```
+::::
+
+:::: {.callout-note collapse="true"}
+### Osservazioni
+Famiglie di una persona: quasi la metà della provincia sta a Parma (42 mila, 49%), poi Fidenza e Salsomaggiore (4.400 ciascuno). In proporzione superano la metà delle famiglie in 13 comuni di montagna, fino al 61-64% a Bore e Monchio delle Corti; a Parma sono il 44%, nella Bassa intorno a un terzo (Sissa Trecasali 27%).
+
+Famiglie numerose: 3.600 a Parma (39% della provincia); in proporzione sono più frequenti a Langhirano (8%), Sissa Trecasali (7%) e Colorno (6%), quasi assenti in alta montagna (meno dell'1% a Monchio e Tornolo). I componenti medi vanno da 1,6 (Monchio, Bore) a 2,5 (Sissa Trecasali).
+
+_NB: Censimento permanente ISTAT, edizione 2024 (famiglie al 31 dicembre), escluse le convivenze; un anno indietro rispetto ai dati per quartiere del Comune (1/1/2026). Le famiglie di una persona comprendono chi vive solo a qualsiasi età: per comune il censimento non dà l'età dei componenti._
+::::
+
+
+# Possibili approfondimenti
+
+<!-- <da scrivere> -->
++ ...
