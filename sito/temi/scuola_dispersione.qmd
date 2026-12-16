@@ -63,7 +63,14 @@ source(here::here("R", "grafici.R")) # f_girafe: girafe standard (tooltip + hove
 <!-- VECCHIO (sostituito 2026-11-27):
 + Il **ritardo scolastico** (più anni dell'età regolare, per bocciature o per l'inserimento in classe inferiore) è il primo segnale della dispersione: 2,8% alla primaria, 8,6% alle medie, quasi 20% alle superiori, dove chi è in ritardo tende poi a uscire. 
 -->
+
 <!-- NUOVO 2026-11-27 -->
+La `dispersione scolastica` in senso lato si coglie guardando vari segnali.
+
++ L'**abbandono scolastico** vero e proprio (***ELET***: chi ha lasciato senza diploma né qualifica) è ormai una quota piccola, in Emilia-Romagna il 6% dei 18-24enni, sotto l'obiettivo europeo (9% entro il 2030): **il grosso dei giovani fermi non ha lasciato la scuola, ma ha finito di studiare e non è entrato nel lavoro**. E si rileva una differenza di genere: lasciano la scuola più i ragazzi, restano fuori dal lavoro più le ragazze.
+
++ Nel 2024, **circa l'11% dei giovani** (15-29enni) in provincia di Parma non studia e non lavora (***NEET***): meno che in Italia (15,2%), poco sopra la media regionale (9,6%), e quasi la metà rispetto al picco pandemico.
+
 + Il **ritardo scolastico** (più anni dell'età regolare, per bocciature o per l'inserimento in classe inferiore) è il primo segnale della dispersione: 2,8% alla primaria, 8,6% alle medie, quasi 20% alle superiori (in Italia 16%), dove chi è in ritardo tende poi a uscire.
 
 <!-- + Il **ritardo scolastico** (avere più anni dell'età regolare) riguarda il 2,8% degli alunni alla primaria, l'8,6% alle medie e quasi il 20% alle superiori: il salto avviene all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso. -->
@@ -74,10 +81,6 @@ source(here::here("R", "grafici.R")) # f_girafe: girafe standard (tooltip + hove
 <!-- NUOVO 2026-11-27 -->
 + L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) o in matematica (41%), più della media regionale e in crescita dal 2018.   
 Il nucleo più fragile è costituito da studenti con difficoltà in 3 materie fondamentali insieme (italiano, matematica e inglese), i.e. il **rischio di dispersione implicita**. Si tratta di uno su dieci (10,3%): più i maschi (13%) che le femmine (7%), più chi è nato all'estero (16,5%) che i nativi (8,4%). Ritardo e competenze non vanno di pari passo: a Parma in terza media il ritardo sale mentre il rischio di dispersione implicita scende.
-
-+ L'abbandono scolastico vero e proprio (***ELET***: chi ha lasciato senza diploma né qualifica) è ormai una quota piccola, in Emilia-Romagna il 6% dei 18-24enni, sotto l'obiettivo europeo (9% entro il 2030): **il grosso dei giovani fermi non ha lasciato la scuola, ma ha finito di studiare e non è entrato nel lavoro**. E si rileva una differenza di genere: lasciano la scuola più i ragazzi, restano fuori dal lavoro più le ragazze.
-
-+ Nel 2024 **circa un giovane su nove** (10,9% dei 15-29enni) in provincia di Parma non studia e non lavora (i cosiddetti ***NEET***): meno che in Italia (15,2%), poco sopra la media regionale (9,6%), e quasi la metà rispetto al picco pandemico.
 
 <!-- + Per chi interviene: il momento critico è la terza media e l'ingresso alle superiori; il divario è tra chi è arrivato da poco dall'estero e tutti gli altri, non tra italiani e stranieri. -->
 

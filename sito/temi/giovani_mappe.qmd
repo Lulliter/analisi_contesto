@@ -69,14 +69,15 @@ pop_prov <- readRDS(file.path(dir_pop, "pop_mappe_sf.rds")) |>
          pct_minori_stranieri = round(100 * minori_stranieri / minorenni, 1))
 ```
 
+ 
 
 # In sintesi
 
 <!-- <3-4 punti, numeri tondi in chiaro, da scrivere> -->
 
-Sapere _dove_ vivono bambini, ragazzi e giovani adulti aiuta a mettere scuole e servizi vicino a chi li usa. In provincia **i minorenni sono circa 70 mila** (15% dei residenti; 14 mila con cittadinanza straniera) e **i giovani di 18-29 anni circa 55 mila** (12%).
+In provincia **i minorenni sono circa 70 mila** (15% dei residenti; 14 mila con cittadinanza straniera) e **i giovani di 18-29 anni circa 55 mila** (12%).
 
-Numero e quota dicono cose diverse: il numero dice _quanti_ utenti ha un servizio, la quota dice _dove_ i giovani pesano di più sulla popolazione.
+Sapere _dove_ vivono bambini, ragazzi e giovani adulti aiuta a mettere scuole e servizi vicino a chi li usa. Numero e quota dicono cose diverse: il numero dice _quanti_ utenti ha un servizio, la quota dice _dove_ i giovani pesano di più sulla popolazione.
 
 + **Minorenni**: in numero stanno soprattutto a Parma (più di 4 su 10), in proporzione nella bassa e nella cintura (circa 17%, contro il 15% di Parma).
 + **18-29 anni**: Parma ne ha quasi la metà ed è tra i primi comuni anche in proporzione (13%).
