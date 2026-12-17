@@ -3,7 +3,7 @@ title: "Giovani a rischio: dispersione scolastica e NEET"
 # categories: [P1 Disuguaglianze, LA3 Capitale umano]
 # subtitle: "Un affondo su chi rischia di lasciare la scuola o resta fuori da studio e lavoro: quanti sono, quali segnali li anticipano, dove sono"
 # VECCHIO (sostituito 2026-11-27): description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025) e MIM (a.s. 2015/16-2024/25), estratti a settembre 2026"
-description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025), MIM (a.s. 2015/16-2024/25) e INVALSI (a.s. 2020/21-2024/25), estratti a novembre 2026"
+description: "Dati ISTAT Bes (2018-2024, nazionale fino al 2025), MIM (a.s. 2015/16-2024/25) e INVALSI (a.s. 2020/21-2024/25), estratti tra luglio e novembre 2026"
 lang: it
 
 format:
@@ -67,9 +67,9 @@ source(here::here("R", "grafici.R")) # f_girafe: girafe standard (tooltip + hove
 <!-- NUOVO 2026-11-27 -->
 La `dispersione scolastica` in senso lato si coglie guardando vari segnali.
 
-+ L'**abbandono scolastico** vero e proprio (***ELET***: chi ha lasciato senza diploma né qualifica) è ormai una quota piccola, in Emilia-Romagna il 6% dei 18-24enni, sotto l'obiettivo europeo (9% entro il 2030): **il grosso dei giovani fermi non ha lasciato la scuola, ma ha finito di studiare e non è entrato nel lavoro**. E si rileva una differenza di genere: lasciano la scuola più i ragazzi, restano fuori dal lavoro più le ragazze.
-
-+ Nel 2024, **circa l'11% dei giovani** (15-29enni) in provincia di Parma non studia e non lavora (***NEET***): meno che in Italia (15,2%), poco sopra la media regionale (9,6%), e quasi la metà rispetto al picco pandemico.
++ L'**abbandono scolastico** vero e proprio (***ELET***: chi ha lasciato senza diploma né qualifica) è ormai una quota piccola, in Emilia-Romagna il 6% dei 18-24enni, sotto l'obiettivo europeo (9% entro il 2030). Nel 2024, **circa l'11% dei giovani** (15-29enni) in provincia di Parma non studia e non lavora (***NEET***): meno che in Italia (15,2%), poco sopra la media regionale (9,6%), e un terzo in meno rispetto al picco pandemico.
+  + Molti giovani fermi non hanno lasciato la scuola, ma hanno finito di studiare e non sono entrati nel lavoro. 
+  + Si rileva una differenza di genere: lasciano la scuola più i ragazzi, restano fuori dal lavoro più le ragazze.
 
 + Il **ritardo scolastico** (più anni dell'età regolare, per bocciature o per l'inserimento in classe inferiore) è il primo segnale della dispersione: 2,8% alla primaria, 8,6% alle medie, quasi 20% alle superiori (in Italia 16%), dove chi è in ritardo tende poi a uscire.
 
@@ -79,7 +79,7 @@ La `dispersione scolastica` in senso lato si coglie guardando vari segnali.
 + L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) e in matematica (41%), più della media regionale e in crescita dal 2018. Pur non riflesso da bocciature (i.e. trend sul ritardo), una parte degli studenti avanza nel percorso senza acquisire le basi. Il **rischio di dispersione scolastica implicita** dipende da vari fattori, incluso lo stato socio-economico e culturale, e il background migratorio, le prove INVALSI rilevano per altro una **distinzione tra chi è arrivato da poco e i nati in Italia da genitori stranieri**.
 -->
 <!-- NUOVO 2026-11-27 -->
-+ L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) o in matematica (41%), più della media regionale e in crescita dal 2018.   
++ L'uscita dalla **terza media è un momento cruciale**: quattro studenti su dieci non raggiungono un livello adeguato in italiano (39%) e altrettanti in matematica (41%), più della media regionale e in crescita dal 2018.   
 Il nucleo più fragile è costituito da studenti con difficoltà in 3 materie fondamentali insieme (italiano, matematica e inglese), i.e. il **rischio di dispersione implicita**. Si tratta di uno su dieci (10,3%): più i maschi (13%) che le femmine (7%), più chi è nato all'estero (16,5%) che i nativi (8,4%). Ritardo e competenze non vanno di pari passo: a Parma in terza media il ritardo sale mentre il rischio di dispersione implicita scende.
 
 <!-- + Per chi interviene: il momento critico è la terza media e l'ingresso alle superiori; il divario è tra chi è arrivato da poco dall'estero e tutti gli altri, non tra italiani e stranieri. -->
@@ -96,13 +96,13 @@ Per "dispersione scolastica" si intende l'**insieme dei percorsi che si inceppan
 
 Per "dispersione scolastica" si intende l'**insieme dei percorsi che si inceppano prima del traguardo**: frequenze irregolari, bocciature e ritardi, interruzioni, fino all'abbandono vero e proprio. In questa pagina si distinguono:
 
-+ la **dispersione esplicita**: chi lascia la scuola senza diploma né qualifica, misurata con l'abbandono precoce (ELET, 18-24enni);
-+ la **dispersione implicita**: chi arriva alla fine delle superiori senza le competenze di base, misurata dalle prove INVALSI di quinta superiore;
-+ i **segnali di rischio**, che le anticipano: il ritardo scolastico e le competenze insufficienti già in terza media. Quando in terza media le difficoltà riguardano insieme italiano, matematica e inglese, INVALSI parla di **rischio di dispersione implicita**.
++ la ***dispersione esplicita***: chi lascia la scuola senza diploma né qualifica, misurata con l'abbandono precoce (ELET, 18-24enni);
++ la ***dispersione implicita***: chi arriva alla fine delle superiori senza le competenze di base, misurata dalle prove INVALSI di quinta superiore;
++ i **segnali di rischio**, che le anticipano: il **ritardo scolastico** e le **competenze insufficienti** già in terza media. Quando in terza media le difficoltà riguardano insieme italiano, matematica e inglese, INVALSI parla di _**rischio di dispersione implicita**_.
 
 ## Il ritardo scolastico
 
-Quasi un alunno su cinque alle superiori, e quasi uno su dodici alle medie, ha più anni dell'età regolare per la sua classe: il ritardo raddoppia all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso. <!-- NUOVO 2026-11-27 --> In Italia il ritardo alle superiori è più basso.
+Quasi il 20% degli alunni alle superiori, e circa uno su dodici alle medie, ha più anni dell'età regolare per la sua classe: il ritardo raddoppia all'ingresso delle superiori, e chi è in ritardo tende poi a uscire dal percorso. In Italia il ritardo alle superiori è più basso.
 
 <!-- COMMENTATO 2026-11-27: il dettaglio per anno di corso esce dalla pagina, restano i trend storici (più coerenti con il resto). Chunk con eval: false perché knitr esegue i chunk anche dentro i commenti HTML.
 
@@ -142,8 +142,6 @@ FINE COMMENTATO 2026-11-27 -->
 
 
 Nel trend decennale del ritardo, si osserva una generale inversione di tendenza a partire dal 2020/21 - in parte dovuta all'ordinanza che a fine 2019/20 ha ammesso tutti alla classe successiva, senza bocciature.  
- 
-
 
 ```{r}
 #| label: plot_ritardo_trend_pr_er
@@ -167,9 +165,6 @@ f_bottoni_dati(
 
 ::: {.callout-note collapse="true"}
 ### Osservazioni
-<!-- VECCHIO (sostituito 2026-11-27):
-In dieci anni il ritardo alle superiori a Parma è sceso dal 22% al 19%, alle medie dal 10% all'8,6%; alla primaria è fermo attorno al 3%. Dopo il gradino del 2020/21 i percorsi divergono: alle superiori Parma e regione risalgono insieme, alle medie Parma risale molto di più.
--->
 <!-- NUOVO 2026-11-27 -->
 In dieci anni il ritardo alle superiori è sceso a Parma dal 22% al 19% e in Italia dal 23% al 16%; alle medie, a Parma, dal 10% all'8,6%; alla primaria è fermo attorno al 3%. Dopo il gradino del 2020/21 i percorsi divergono: alle superiori Parma e regione risalgono, l'Italia no; alle medie Parma risale molto più della regione e dell'Italia (8,6% contro 6,8% e 6,5%).
 
@@ -178,13 +173,17 @@ _NB: Fonte MIM, dati per singola scuola (statali e paritarie, esclusi serali e c
 <!-- è il punto da approfondire, a partire dal ruolo degli inserimenti di alunni arrivati dall'estero.  -->
 <!-- Il calo di lungo periodo del ritardo, insieme al peggioramento delle competenze visto sopra, indica che **si boccia meno ma non si impara di più**: è quella che INVALSI chiama dispersione implicita, studenti che avanzano fino al diploma senza le competenze di base. -->
 <!-- NOTA 2026-11-27: la frase sopra regge per il trend nel tempo, ma tra territori ritardo e dispersione implicita non si ordinano allo stesso modo (v. "Stessi ragazzi, due misure"). -->
-
-
 :::
+
+
+
+
+
+
 
 ### In quali comuni si concentra il ritardo
 
-Il ritardo alle medie è più alto nei comuni della pedecollina e della Val Taro a forte presenza straniera e in alcuni comuni appenninici; Parma città e la bassa stanno attorno alla media provinciale.
+Il ritardo alle medie è più alto nei comuni della pedecollina e della Val Taro a forte presenza straniera e in alcuni comuni appenninici; Parma città sta sotto la media provinciale; nella bassa i valori sono molto diversi fra loro.
 
 ```{r}
 #| label: mappa_ritardo_sec1_comuni_pr
@@ -208,7 +207,7 @@ f_bottoni_dati(
 
 ::: {.callout-note collapse="true"}
 ### Osservazioni
-Le quote più alte sono a Fornovo (24%) e Langhirano (16,5%), su centinaia di alunni, e in alcuni comuni appenninici (Palanzano, Solignano, Corniglio, Tizzano), dove però le medie contano 20-50 alunni e bastano pochi casi a spostare la quota. Il confronto con la [mappa degli alunni con cittadinanza non italiana](scuola.qmd#la-geografia-scolastica-dei-comuni) mostra una sovrapposizione solo parziale: Busseto, Colorno e Traversetolo hanno quote di stranieri simili o più alte e stanno sotto o attorno alla media. La presenza straniera da sola non spiega la geografia del ritardo.
+Le quote più alte sono a Polesine Zibello (25%), Fornovo (24%) e Langhirano (16,5%), e in alcuni comuni appenninici (Palanzano, Solignano, Corniglio, Tizzano), dove però le medie contano 20-50 alunni e bastano pochi casi a spostare la quota. Il confronto con la [mappa degli alunni con cittadinanza non italiana](scuola.qmd#la-geografia-scolastica-dei-comuni) mostra una sovrapposizione solo parziale: Busseto, Traversetolo e Soragna hanno quote di stranieri simili o più alte e stanno sotto la media. Tra i comuni con più alunni spicca Fidenza (14,6% su 740 alunni), il doppio di Parma città (7%). La presenza straniera, da sola, non spiega la geografia del ritardo. 
 
 _NB: Fonte MIM, a.s. 2024/25, secondaria di I grado. Il comune è quello della scuola, non della residenza; la mappa riguarda le medie perché le superiori stanno in soli 9 comuni._
 :::
@@ -217,19 +216,10 @@ _NB: Fonte MIM, a.s. 2024/25, secondaria di I grado. Il comune è quello della s
 
 <!-- VECCHIO (sostituito 2026-11-27):
 INVALSI chiama _dispersione implicita_ quella di chi ottiene il titolo senza le competenze di base che dovrebbe certificare (livelli 1-2 sia in italiano sia in matematica, inglese sotto il B1). Alla fine delle superiori, nel 2026, riguarda il 6% dei diplomandi in Italia, il valore più basso dal 2019, e meno del 5% in Emilia-Romagna; il divario è tra licei (3%) e istituti professionali (18%). La stessa misura, calcolata in terza media come _rischio di dispersione implicita_, è al 12% in Italia e scende dal 2022; l'Emilia-Romagna è tra le regioni sotto il 10%.
--->
-<!-- VECCHIO (prima versione 2026-11-27, troppo densa):
-INVALSI chiama _dispersione implicita_ quella di chi ottiene il titolo senza le competenze di base che dovrebbe certificare: livelli 1-2 sia in italiano sia in matematica, e inglese sotto il B1. In terza media, con l'inglese sotto l'A2, si parla di _rischio di dispersione implicita_. A Parma, nel 2024/25, è a rischio il 10,3% dei ragazzi di terza media, poco più che in regione (9,3%) e meno che in Italia (12,3%); alla fine delle superiori la quota è del 4,3%. Per l'Italia il Rapporto INVALSI 2026 [@RapportoProveINVALSI] indica un nuovo calo nel 2025/26, al 6% dei diplomandi: i dati per provincia arrivano per ora al 2024/25.
--->
-<!-- VECCHIO (sostituito 2026-11-27, termini rivisti):
-La **dispersione implicita** riguarda chi resta a scuola, e magari arriva al diploma, senza le competenze di base: è in difficoltà insieme in italiano, matematica e inglese.
 
-A Parma, nel 2024/25, è in questa condizione **un ragazzo di terza media su dieci** (10,3%): poco più che in regione (9,3%), meno che in Italia (12,3%). Alla fine delle superiori la quota scende al 4,3%.
--->
-<!-- NUOVO 2026-11-27 -->
-La **dispersione implicita** riguarda chi resta a scuola, e magari arriva al diploma, senza le competenze di base: è in difficoltà insieme in italiano, matematica e inglese.
+<!-- Per INVALSI -->La **dispersione implicita** riguarda chi resta a scuola, e magari arriva al diploma, senza le competenze di base: è in difficoltà insieme in italiano, matematica e inglese.
 
-In terza media, dove il titolo non è ancora in gioco, si parla di **rischio di dispersione implicita**: a Parma, nel 2024/25, riguarda **un ragazzo su dieci** (10,3%), poco più che in regione (9,3%), meno che in Italia (12,3%). Alla fine delle superiori la dispersione implicita vera e propria scende al 4,3%.
+In terza media, dove il titolo non è ancora in gioco, INVALSI parla di **rischio di dispersione implicita**: a Parma, nel 2024/25, riguarda **un ragazzo su dieci** (10,3%), poco più che in regione (9,3%), meno che in Italia (12,3%). Alla fine delle superiori la dispersione implicita vera e propria scende al 4,3%.
 
 ::: {.callout-note collapse="true"}
 ### Come si misura
@@ -237,7 +227,6 @@ In terza media, dove il titolo non è ancora in gioco, si parla di **rischio di 
 INVALSI conta gli studenti che nelle prove si fermano ai livelli 1-2 (su 5) sia in italiano sia in matematica e che in inglese non raggiungono il livello A2 (terza media) o B1 (quinta superiore). La misura è la stessa nei due gradi, cambia il nome: _rischio di dispersione implicita_ in terza media, _dispersione implicita_ alla fine delle superiori, quando il diploma certifica competenze che lo studente non ha. I dati per provincia arrivano al 2024/25; per l'Italia il Rapporto INVALSI 2026 [@RapportoProveINVALSI] indica un nuovo calo nel 2025/26, al 6% dei diplomandi.
 :::
 
-<!-- NUOVO 2026-11-27: un grado per sezione, ciascuno con la sua misura (prima: grafici a due pannelli in "Stessi ragazzi, due misure" e "Il confronto tra province"; il blocco sostituito era tutto della stessa giornata) -->
 ### Terza media: rischio di dispersione implicita
 
 Il ritardo dice chi inciampa nel percorso, il rischio di dispersione implicita chi va avanti senza le basi. Misurati sugli stessi ragazzi di terza media, raccontano due storie diverse.
@@ -391,19 +380,19 @@ f_bottoni_dati(
 
 ::: {.callout-note collapse="true"}
 ### Osservazioni
-Parma sta sotto la regione quasi in tutta la serie. Il rialzo del 2024/25 c'è anche in regione e in Italia (dal 6,6% all'8,7%), quindi non è un fatto locale. Il ritardo è simile ovunque (17-18%), mentre la dispersione implicita in Italia è il doppio che a Parma. Tra le province Parma è nella metà bassa.
+Parma sta sotto la regione dal 2021/22 in poi. Il rialzo del 2024/25 c'è anche in regione e in Italia (dal 6,6% all'8,7%), quindi non è un fatto locale. Il ritardo è simile ovunque (17-18%), mentre la dispersione implicita in Italia è il doppio che a Parma. Tra le province Parma è nella metà bassa.
 
 _NB: Stesse fonti e cautele della terza media; in inglese la soglia è il livello B1 invece dell'A2. Ritardo: iscritti di V superiore._
 :::
 
 
-### Le competenze in terza media segnalano il rischio dispersione
+### Le competenze in terza media segnalano il rischio di dispersione
 
 <!-- VECCHIO (sostituito 2026-11-27):
 Per provincia esiste una misura più larga: la **quota di studenti di terza media che non raggiunge il livello adeguato in italiano o in matematica**. Nel 2024 a Parma erano quattro su dieci, più della media regionale e in crescita dal 2018.
 -->
 <!-- NUOVO 2026-11-27 -->
-Per provincia esiste anche una misura più larga, nel Bes dell'ISTAT: la **quota di studenti di terza media che non raggiunge il livello adeguato in italiano o in matematica**, una materia alla volta. Nel 2024 a Parma erano quattro su dieci, più della media regionale e in crescita dal 2018. Due misure, due soglie: il Bes conta chi è debole in una materia, INVALSI isola chi è in difficoltà in tutte e tre. Le province però si ordinano allo stesso modo: Parma dopo Ferrara e Piacenza, sopra la media regionale.
+Per provincia esiste anche una misura più larga, nel Bes dell'ISTAT: la **quota di studenti di terza media che non raggiunge il livello adeguato in italiano o in matematica**, una materia alla volta. Nel 2024 a Parma erano quattro su dieci, più della media regionale e in crescita dal 2018. Due misure, due soglie: il Bes conta chi è debole in una materia, INVALSI isola chi è in difficoltà in tutte e tre. Le province però si ordinano allo stesso modo: Parma terza in italiano e seconda in matematica, sempre dietro Ferrara, ma peggio della media regionale.
 
 
 ::: {.panel-tabset}
@@ -441,7 +430,7 @@ f_bottoni_dati(
 ::: {.callout-note collapse="true"}
 ### Osservazioni
 
-Nel 2024 **a Parma quattro studenti su dieci non raggiungono il livello adeguato** (39% in italiano, 41% in matematica), sopra la media regionale. Rispetto al 2018 la quota è salita di 7-8 punti, come in regione e in Italia: il peggioramento è generale, non parmense. 
+Nel 2024 **a Parma 4 studenti su 10 non raggiungono il livello adeguato** (39% in italiano, 41% in matematica), sopra la media regionale. Rispetto al 2018 la quota è salita di 7-8 punti, come in regione, un po' più che in Italia: il peggioramento è generale, non parmense. 
 <!-- Il divario di genere è speculare: i maschi peggio in italiano (45%), le femmine in matematica (42%). -->
 
 _NB: Fonte ISTAT, Bes dei territori, indicatori "competenza alfabetica / numerica non adeguata": % di studenti di III media che nelle prove INVALSI si fermano ai livelli 1 e 2 (su 5), cioè sotto il livello 3 che corrisponde ai traguardi previsti; una materia per volta, conteggio su tutti gli studenti, confronti affidabili. Non è il "rischio di dispersione implicita" del Rapporto INVALSI, che richiede livelli bassi in entrambe le materie e in inglese. Le due misure hanno soglie e basi diverse: non si sommano né si sottraggono, ma si possono confrontare come classifica tra territori._
@@ -485,7 +474,7 @@ f_bottoni_dati(
 
 ::: {.callout-note collapse="true"}
 ### Osservazioni
-In terza media a Parma il rischio di dispersione implicita riguarda il 13,1% dei ragazzi e il 7,4% delle ragazze: un divario più ampio che in regione (10,9% contro 7,6%), lo stesso squilibrio che si ritrova nell'abbandono (ELET). Alla fine delle superiori la fragilità sta negli istituti professionali: in regione ne è colpito il 17-24% dei diplomandi, contro il 2-4% di tecnici e licei. Nei tecnici l'Emilia-Romagna fa molto meglio dell'Italia (2-4% contro 10-11%). Il dettaglio per indirizzo non esiste per provincia.
+In terza media a Parma il rischio di dispersione implicita riguarda il 13,1% dei ragazzi e il 7,4% delle ragazze: un divario più ampio che in regione (10,9% contro 7,6%), lo stesso squilibrio che si ritrova nell'abbandono (ELET). Alla fine delle superiori la fragilità sta negli istituti professionali: in regione ne è colpito il 17-24% dei diplomandi, contro il 2-4% di tecnici e lo 0-3% dei licei. Nei tecnici l'Emilia-Romagna fa molto meglio dell'Italia (2-4% contro 10-11%). Il dettaglio per indirizzo non esiste per provincia.
 :::
 
 
@@ -576,7 +565,7 @@ readRDS(file.path(dir_disp, "neet_tab_ft.rds"))
 ```{r}
 #| label: dl_tab_neet
 #| output: true
-f_bottoni_dati("bes_istruzione_prov_er", dir_disp, rds = "neet_tab_ft")
+f_bottoni_dati("neet_tab", dir_disp, rds = "neet_tab_ft")
 ```
 :::
 
@@ -599,11 +588,11 @@ f_bottoni_dati("bes_istruzione_reg", dir_disp, rds = "elet_tab_ft")
 
 **Perché guardarli insieme.** L'abbandono (ELET) in Emilia-Romagna è sceso dall'11% del 2019 al 6% del 2025, già sotto l'obiettivo europeo del 9%; i NEET sono ancora quasi uno su dieci. Il problema dei giovani fermi non nasce a scuola, nasce dopo: nella transizione dal titolo di studio al lavoro.
 
-**Il genere va in direzioni opposte.** Lasciano la scuola più i ragazzi (ELET 6,9% contro 5,1% in regione), restano fuori dal lavoro più le ragazze (NEET 12,5% contro 6,8%, quasi il doppio). Le ragazze arrivano più lontano nel percorso formativo ma entrano meno nel lavoro, due problemi diversi.
+**Il genere va in direzioni opposte.** Lasciano la scuola più i ragazzi (ELET 2025, in regione: 6,9% M contro 5,1% F), restano fuori dal lavoro più le ragazze (NEET 2024: 12,5% F contro 6,8% M, quasi il doppio). Le ragazze arrivano più lontano nel percorso formativo ma entrano meno nel lavoro, due problemi diversi.
 
 **Parma.** Sui NEET la provincia è in linea con la regione (10,9% contro 9,6%, differenza dentro il margine di errore) e il calo dal 2019 va di pari passo con l'occupazione giovanile, salita dal 36% al 44%: è il mercato del lavoro che assorbe, non la scuola che trattiene di più.
 
-_NB: Fonte ISTAT. ELET = 18-24enni con al più la licenza media e fuori da ogni percorso di istruzione o formazione (obiettivo UE: sotto il 9% entro il 2030); NEET come sopra. Entrambe stime campionarie della Rilevazione sulle forze di lavoro riprese nel Bes: NEET dal Bes dei territori (provinciale, fino al 2024), ELET dal Bes nazionale (regionale, fino al 2025): il dato provinciale dell'abbandono non esiste._
+_NB: Fonte ISTAT. ELET = 18-24enni con al più la licenza media, senza qualifiche professionali regionali di almeno due anni e fuori da ogni percorso di istruzione o formazione (obiettivo UE: sotto il 9% entro il 2030); NEET come sopra. Entrambe stime campionarie della Rilevazione sulle forze di lavoro riprese nel Bes: NEET dal Bes dei territori (provinciale, fino al 2024), ELET dal Bes nazionale (regionale, fino al 2025): il dato provinciale dell'abbandono non esiste._
 :::
 
 <!-- ::: {.callout-tip title="" collapse="true"} -->

@@ -54,7 +54,7 @@ tab_ritiro_distretti_prep
 
 tab_ritiro_distretti_ft <- tab_ritiro_distretti_prep |>
   f_ft() |>
-  colformat_double(j = c("n_segnalazioni", "pop_11_19"), digits = 0, big.mark = ".") |>
+  colformat_double(j = c("n_segnalazioni", "pop_11_19"), digits = 0, big.mark = ".", decimal.mark = ",") |>
   colformat_double(j = "segnalazioni_x1000", digits = 1, decimal.mark = ",") |>
   set_header_labels(distretto = "Distretto", n_segnalazioni = "Situazioni segnalate",
                     pop_11_19 = "Residenti 11-19 anni", segnalazioni_x1000 = "Ogni 1.000 residenti 11-19 anni") |>

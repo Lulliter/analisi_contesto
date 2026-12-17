@@ -139,7 +139,7 @@ plot_neet_prov_er <- neet_prov_prep |>
     data = function(df) df |> dplyr::filter(highlight),
     aes(
       tooltip = glue(
-        "{territorio} {anno}: {scales::percent(quota, accuracy = 0.1)}"
+        "{territorio} {anno}: {scales::percent(quota, accuracy = 0.1, decimal.mark = ',')}"
       )
     ),
     size = 1.8
@@ -206,7 +206,7 @@ f_plot_competenze <- function(dati, anno_plot) {
     geom_col_interactive(
       aes(
         tooltip = glue(
-          "{territorio}, {materia}: {scales::percent(quota, accuracy = 0.1)}"
+          "{territorio}, {materia}: {scales::percent(quota, accuracy = 0.1, decimal.mark = ',')}"
         ),
         data_id = paste(territorio, materia)
       ),
@@ -292,7 +292,7 @@ f_tab_bes <- function(
     select(territorio, all_of(as.character(anni)), Maschi, Femmine) |>
     arrange(territorio) |>
     mutate(territorio = as.character(territorio))
-  prep |>
+  ft <- prep |>
     f_ft() |>
     set_header_labels(territorio = "") |>
     add_header_row(
@@ -302,6 +302,9 @@ f_tab_bes <- function(
     align(align = "center", part = "header") |>
     bg(j = c("Maschi", "Femmine"), bg = seq_teal[1], part = "all") |> # blocco per sesso distinto dal trend
     f_ft_titolo_note(titolo = titolo, note = note)
+  # i dati esatti della tabella viaggiano con la tabella: li rilegge il bottone di scarico
+  attr(ft, "dati") <- prep
+  ft
 }
 
 neet_tab_ft <- f_tab_bes(
@@ -326,7 +329,7 @@ elet_tab_ft <- f_tab_bes(
   titolo = "ELET: giovani di 18-24 anni usciti presto da istruzione e formazione (%)",
   note = c(
     glue("Fonte: {CAP_BES_NAZ} (Rilevazione sulle forze di lavoro)."),
-    "ELET = Early Leavers from Education and Training: al più la licenza media e fuori da ogni corso, occupati o no. Obiettivo UE 2030: sotto il 9%. Il dato non esiste a livello provinciale."
+    "ELET = Early Leavers from Education and Training: 18-24enni con al più la licenza media, senza qualifiche professionali regionali di almeno due anni e fuori da ogni corso, occupati o no. Obiettivo UE 2030: sotto il 9%. Il dato non esiste a livello provinciale."
   )
 )
 elet_tab_ft
@@ -426,7 +429,7 @@ plot_ritardo_trend_pr_er <- ritardo_trend_prep |>
   geom_point_interactive(
     aes(
       tooltip = glue(
-        "{territorio_display} {etichetta_as}: {scales::percent(quota_ritardo, accuracy = 0.1)}"
+        "{territorio_display} {etichetta_as}: {scales::percent(quota_ritardo, accuracy = 0.1, decimal.mark = ',')}"
       )
     ),
     size = 1.8
@@ -647,6 +650,9 @@ f_salva_plot(
   dir_out = dir_mod
 )
 
-# tabelle: solo rds (i dati per i bottoni sono il csv dell'oggetto di 01_dati.R)
+# tabelle: rds per la pagina. Per NEET anche il csv dei dati esatti della tabella:
+# mescola due fonti (Totale dal Bes dei territori, maschi/femmine dal Bes nazionale),
+# quindi nessun csv di 01_dati.R contiene tutte le celle mostrate
 saveRDS(neet_tab_ft, file.path(dir_mod, "neet_tab_ft.rds"))
 saveRDS(elet_tab_ft, file.path(dir_mod, "elet_tab_ft.rds"))
+readr::write_csv(attr(neet_tab_ft, "dati"), file.path(dir_mod, "neet_tab.csv"))
